@@ -127,10 +127,10 @@ const STRUCTURED_DATA = {
         addressCountry: SITE.country,
       },
     },
-    // Vevaar the brand, and Vits as its product. vits.vevaar.com's JSON-LD uses
-    // these same @ids (its lib/site.ts BRAND_URL), so the two sites' graphs join
-    // into one: Vits → made by Vevaar → founded by this Person. Change one side
-    // and the other must follow.
+    // Vevaar the brand (founded by this Person) and Vits, which he made and
+    // Vevaar publishes. Not yet a registered company: no legalName, registration
+    // or employees until it is. vits.vevaar.com's JSON-LD uses these same @ids,
+    // so the two sites' graphs join into one. Change one side, change the other.
     {
       "@type": "Organization",
       "@id": `${SITE.url}/#organization`,
@@ -144,14 +144,15 @@ const STRUCTURED_DATA = {
       "@type": "MobileApplication",
       "@id": "https://vits.vevaar.com/#app",
       name: "Vits",
-      alternateName: "Vits by Vevaar",
+      alternateName: ["VITS Mobile Video Editor", "Vits by Vevaar"],
       url: "https://vits.vevaar.com/",
       operatingSystem: "Android",
       applicationCategory: "MultimediaApplication",
       installUrl: "https://play.google.com/store/apps/details?id=com.vits.app",
       countryOfOrigin: { "@type": "Country", name: "India" },
       offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-      creator: { "@id": `${SITE.url}/#organization` },
+      author: { "@id": `${SITE.url}/#person` },
+      creator: { "@id": `${SITE.url}/#person` },
       publisher: { "@id": `${SITE.url}/#organization` },
     },
     {
