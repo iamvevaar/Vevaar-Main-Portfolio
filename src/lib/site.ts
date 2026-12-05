@@ -16,7 +16,7 @@ export const SITE = {
   alternateNames: ["Vevaar", "iamvevaar", "वेवार", "Gautam"],
   tagline: "Creative Software Engineer",
   description:
-    "Gautam (iamvevaar) is a Creative Software Engineer and Full Stack Engineer at AstroSure — design in one hand, code in the other. Builder of X-Fathom, and author of build-in-public engineering notes.",
+    "Gautam Suthar (Vevaar) is an Indian Creative Software Engineer and Full Stack Engineer at AstroSure. Founder of Vevaar and maker of Vits, a free video editor for Android made in India. Also builds X-Fathom and writes build-in-public engineering notes.",
   email: "iamvevaar@gmail.com",
   locality: "Chennai",
   region: "Tamil Nadu",
