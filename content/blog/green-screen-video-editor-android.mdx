@@ -1,0 +1,116 @@
+---
+title: "Green Screen on Android: How Vits Keys Hair, Shadows and Motion Blur on Your Phone"
+description: "Vits, a free video editor for Android, removes green (or any colour) backgrounds on the phone. It finds the screen colour by itself, keys at once, and is measured against an exact ground truth with hair, thin wires, glass, motion blur and shadows. Here is how to use it, how the keyer works, and where its limits are."
+date: "2026-12-06"
+readingTime: "8 min read"
+tags: ["Vits", "Green Screen", "Chroma Key", "Android", "Video Editing"]
+---
+
+**Vits removes green screen backgrounds on your Android phone in one tap.** Open Chroma key on a clip and Vits finds the screen colour by itself and keys it straight away, then you fine-tune with five sliders. The keyer is measured against an exact answer with hair, a one-pixel wire, glass, motion blur and shadows, and it works with any screen colour, not just green. Vits is a free video editor, it runs offline, and it adds no watermark.
+
+Green screen is one of those features every editor lists and few do well on a phone. The easy version, "delete everything green", leaves a green halo around hair, chews holes in shadows, and turns a waving hand into a smudge. This post shows how to key a clip in [Vits](https://vits.vevaar.com), what the keyer does differently, and what it still can't do.
+
+## Key a clip in five steps
+
+1. Put your **background** on the main track: a video, a photo, or a colour.
+2. Add the **green screen clip** on top, as an overlay.
+3. Select the overlay and open **Chroma key**. Vits looks at the clip's own frame, finds the screen colour, and keys it immediately.
+4. If the screen wasn't picked up right, tap **Pick** and take the screen colour from the footage, or **Auto** to let Vits find it again.
+5. Tap **Matte** to see exactly what's kept and what's cleared. Fix any patchy areas with the sliders, then turn Matte off.
+
+Chroma key works on main clips as well as overlays.
+
+## The five sliders
+
+<DataTable>
+<table>
+<thead><tr><th>Slider</th><th>What it does</th><th>Reach for it when</th></tr></thead>
+<tbody>
+<tr><td>Strength</td><td>How hard the screen colour is pulled out</td><td>Patches of screen are left behind</td></tr>
+<tr><td>Detail</td><td>How much fine edge, like hair, is kept</td><td>Hair or thin edges look chopped</td></tr>
+<tr><td>Spill</td><td>Removes green light reflected onto the subject</td><td>Skin, hair or clothes have a green tint</td></tr>
+<tr><td>Edge ±</td><td>Grows or shrinks the kept area</td><td>A thin outline of screen hugs the subject</td></tr>
+<tr><td>Feather</td><td>Softens the matte's edge</td><td>The cut-out looks too sharp, like a sticker</td></tr>
+</tbody>
+</table>
+</DataTable>
+
+The defaults are where the measurements came out best, so start there and move one slider at a time. **Reset** puts them back, and **Remove key** takes the key off entirely.
+
+Because the key happens first, everything else still applies afterwards: colour grading, rounded corners, blend modes, opacity and keyframes all work on the keyed subject. That's how you match a subject's colour to a new background.
+
+## What makes a key look fake
+
+Most bad keys fail in the same few places:
+
+- **Shadows.** A subject's shadow on the screen is darker green, so a simple keyer keeps it as a grey smear.
+- **Uneven light.** Screens are rarely lit evenly. The corners are darker, and a single threshold can't clear both the bright middle and the dim edges.
+- **Hair and motion blur.** These pixels are part subject and part screen. Delete them and the edge looks cut with scissors. Keep them and they're green.
+- **Spill.** Green light bounces off the screen onto skin and clothes.
+- **Phone video's colour.** Phone footage stores colour at a lower resolution than brightness, so colour edges are smeared across a couple of pixels even when the shape is sharp.
+
+## How Vits's keyer handles them
+
+The keyer runs on the GPU, on each keyed item at its own resolution, before anything else is drawn.
+
+**Any screen colour.** It measures how much a pixel leans towards the screen's colour compared with its other channels. For a blue or other coloured screen, the colours are rotated so the screen's hue sits where green would, and the same maths applies.
+
+**Shadows and uneven light.** Each pixel is judged against the screen's brightness nearby, not one value for the whole frame. The frame is split into small cells, the screen's brightness is measured in each, and the area behind the subject is filled in from around it. A shadow is darker than the screen overall, but it's still screen compared with its neighbourhood, so it clears.
+
+**Hair and motion blur.** Near the edge, a pixel's colour is treated as a mix of the screen and the subject. Vits takes the subject's own colour from its steady, solid pixels nearby, and works out how much of each is in the mix. That's what keeps a blurred hand looking like a blurred hand.
+
+**Sharp edges from soft colour.** To get around phone video's smeared colour, the matte is worked out at half resolution, then snapped to the full-resolution brightness wherever brightness explains the edge. Where it doesn't, the per-pixel key is kept. Edge pixels then have the screen's light taken out of them, which is where most spill comes from.
+
+## How it's measured
+
+Like every part of the Vits engine, the keyer has a test with a known answer. The test builds a scene where the exact matte is known in advance: fine hair, a one-pixel wire, two-pixel gaps between fingers, a glass, a blurred moving shape, a shadow on the screen, and film grain over all of it. Vits keys it, and the result is compared with the true matte pixel by pixel.
+
+On a green screen, the edge band scores about 36 dB against the truth. The defaults are set to where that score came out best.
+
+## Where it still struggles
+
+No keyer is perfect, and these are the known limits from the same test:
+
+- **Blue screens score lower than green**, about 29 to 31 dB on the edge band, and hair can keep a faint tint. Green is the better choice if you have one.
+- **Colours genuinely between the subject and the screen**, like a yellow-green shirt in front of a green screen, can read as partly see-through.
+- **Where two subject colours meet through a greenish mix**, there can be a one-pixel dip in the matte, visible on fine logo outlines.
+
+## On a budget phone
+
+The keyer always works at the size the picture is actually shown, so a clip shown small in the preview isn't keyed at full 4K for nothing. On low-end phones, while the preview is playing, Vits also skips the step that pulls the subject's colour out of blurred edges. Pause, and you see the full key. Export always uses the full keyer at full quality.
+
+The [low-RAM phone post](/blog/video-editor-low-ram-phone-android) has the before and after numbers from a real budget phone.
+
+## Shoot it so it keys well
+
+The best key starts before the editor:
+
+- **Light the screen evenly**, and light the subject separately.
+- **Stand a step or two away from the screen.** It cuts the green spill on your back and shoulders, and keeps your shadow off it.
+- **Don't wear green**, or anything shiny that reflects the screen.
+- **Use a higher frame rate for fast movement.** Shorter exposures mean less motion blur to untangle.
+- **Fill the frame with screen behind the subject**, so the edges of the shot aren't the room.
+
+## Questions about green screen on Android
+
+### How do I remove a green screen background on Android for free?
+
+Use Vits, a free video editor for Android. Add the green screen clip as an overlay over your background, select it and open Chroma key. Vits finds the screen colour and keys it at once. Export has no watermark.
+
+### Can Vits remove a blue screen or other colour?
+
+Yes. Vits's chroma key works with any screen colour. Green keys best; blue scores a little lower on fine edges like hair.
+
+### Does Vits keep hair and motion blur when keying?
+
+Yes. Near edges it treats each pixel as a mix of screen and subject and works out the subject's share, so hair and blurred movement keep their soft edges instead of being cut off or left green.
+
+### Does green screen work offline?
+
+Yes. The keyer runs on your phone's GPU. Nothing is uploaded.
+
+## One clip at a time
+
+Get one key right before you build a whole video on it: Matte on, sliders until the matte is clean, then Matte off and watch it play. A clean key is mostly patience in the first minute.
+
+If you have a green screen clip that Vits keys badly, I'd like to test with it: iamvevaar@gmail.com.

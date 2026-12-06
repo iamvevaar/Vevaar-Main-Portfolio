@@ -70,6 +70,9 @@ companion for agents and LLMs.
 - [Smooth slow motion without a slow-mo camera](https://www.vevaar.com/blog/smooth-slow-motion-android-optical-flow):
   How Vits builds in-between frames with optical flow in GPU shaders, measured
   against real frames (34.1 dB vs 26.0 dB for blending), and how to use speed curves.
+- [Green screen on Android](https://www.vevaar.com/blog/green-screen-video-editor-android):
+  How to key a clip in Vits, how its keyer handles hair, shadows, motion blur and
+  spill, how it is measured against an exact matte, and its known limits.
 - [Putting Claude Code under a self-hosted SigNoz microscope](https://www.vevaar.com/blog/claude-code-signoz-dashboard):
   Claude Code emits OpenTelemetry; point it at a local SigNoz container for a
   private dashboard of every token, tool call, and quota tick.
