@@ -1,0 +1,100 @@
+---
+title: "A Video Editor in About 6 MB: Where Every Byte of Vits Goes"
+description: "Vits is a free, lightweight video editor for Android with a multi-track timeline, 111 transitions, 123 effects and 120 sound effects, and the download from Google Play is about 6 MB. Here is what is inside the app, what was left out, and the trade-offs that keep it small."
+date: "2026-12-06"
+readingTime: "7 min read"
+tags: ["Vits", "Android", "App Size", "Performance", "Build in Public"]
+---
+
+**Vits is a free video editor for Android, and the download from Google Play is about 6 MB.** That buys a multi-track timeline, 111 transitions, 123 video effects, 120 sound effects, 72 text animations, keyframes, green screen, camera tracking and optical-flow slow motion. It stays small because most of what other apps ship as files, Vits computes on the phone: the sounds are synthesised, the wipes are maths, and decoding uses the video hardware every Android phone already has.
+
+Size isn't vanity here. On a phone whose storage is always nearly full, the biggest apps are the first to go. A 6 MB editor is smaller than a minute of the video you're about to cut, so it's never the one that goes.
+
+## What's inside the app
+
+These are the numbers from the full test build of [Vits](https://vits.vevaar.com) 0.99.4, before compression:
+
+<DataTable>
+<table>
+<thead><tr><th>Part</th><th>Size</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td>App code</td><td>8.0 MB</td><td>The editor, the render engine, the audio engine, all in Kotlin</td></tr>
+<tr><td>Native code</td><td>2.3 MB</td><td>Small helper libraries, for four kinds of processor; a phone only gets its own</td></tr>
+<tr><td>Fonts</td><td>1.75 MB</td><td>Ten typefaces for text, most of them with Devanagari</td></tr>
+<tr><td>Resource tables</td><td>1.7 MB</td><td>Every string in nine languages, and other app resources</td></tr>
+<tr><td>Face model</td><td>0.23 MB</td><td>The on-device face detector behind the dance cam</td></tr>
+<tr><td>All video effects</td><td>0.12 MB</td><td>Every effect pack, together</td></tr>
+<tr><td>All 120 sound effects</td><td>0 MB</td><td>None ship as files (see below)</td></tr>
+</tbody>
+</table>
+</DataTable>
+
+That full build is about 9.8 MB as one file, because it carries code for every kind of phone. Google Play builds a copy for each phone from the app bundle, keeping only that phone's processor code and screen density, and compresses it. What you download is about 6 MB.
+
+The largest line is code, and that's the right way round. The features live in code, not in files the code reads.
+
+## Sounds made on the spot
+
+The 120 sound effects are the clearest example. Whooshes, risers, booms, clicks, a cash register ka-ching, cartoon whistles: there isn't a single recording of any of them in the app. Each one is a recipe: a few lines of data that describe how to build the sound. When you tap a sound, Vits synthesises it in Kotlin right then, saves it as a file in the app's storage, and drops it on the timeline like any other audio.
+
+As recordings, 120 sounds would take megabytes. As recipes, they round to zero.
+
+<Callout variant="tip">
+**Synthesised doesn't mean thin.** The recipes were made in rounds, and each sound was listened to and kept, remade or dropped by ear.
+</Callout>
+
+## Wipes are maths, effects are tiny
+
+Transitions are the second place apps usually carry weight, often as image masks for every wipe pattern. In Vits the 10 luma wipes compute their patterns inside the shader as the frame is drawn, so there are no texture files at all. Each video effect is a small settings file plus a fragment shader, the GPU program that draws it, and most of those files are under a kilobyte. That's why all of them together are about 120 KB.
+
+The same goes for rounded corners, masks like circles, hearts and stars, and the glow: each is a distance field or a few lines of GPU code, not a picture.
+
+## The phone already has a video engine
+
+Vits doesn't bundle a general-purpose media library. It decodes and encodes through Android's own hardware codecs, the chips every phone already uses to play and record video. That keeps the app small, and it's also faster and lighter on the battery than decoding in software.
+
+It comes with a cost: every phone's hardware is a little different, and a decoder that works on one phone can refuse on another. That's why Vits measures the phone on first launch, opening decoders until the hardware says no, and plans around what it found. The full story of how it adapts is in the [introduction post](/blog/vits-free-video-editor-android).
+
+## Things I left out to keep it small
+
+Small apps are mostly made of decisions not to add things. A few of the ones that cost me something:
+
+- **MP3 export.** Android has no MP3 encoder, and bundling one would add about 0.5 to 0.8 MB. Audio-only export writes M4A (AAC) instead, which sounds better at the same file size anyway.
+- **An AI noise remover.** Noise reduction in Vits is classic signal processing written in Kotlin, not a neural network. It's very good on speech with steady background noise like a fan or traffic. The catch is that it treats anything steady as noise, a held musical note included, so the panel says plainly that it's for voices.
+- **A bundled person-detection model.** Camera tracking can find people as well as faces, but that model is only downloaded the first time you use it. Someone who never tracks a person never pays for it.
+
+## Every addition is weighed
+
+Each change that adds weight gets measured before it ships, and the number goes in the project notes:
+
+- The animated splash screen: **74 KB**.
+- Push notifications: **53 KB**.
+- The app icon, re-saved as lossless WebP: **84 KB instead of 178 KB**, pixel for pixel the same.
+
+Not every choice goes the small way. Crash reports and performance monitoring together cost about 1.5 MB. Every speed number I had came from an emulator or my own phone, and a crash on a phone I've never seen is invisible without them, so they stayed. All nine languages also ship in every install, because splitting them out broke the in-app language picker for people installing from Play.
+
+The first release installed at 3.6 MB. Camera tracking, the dance cam, brands and a lot more have been added since, and it's about 6 MB today.
+
+## Questions about Vits's size
+
+### How big is the Vits video editor?
+
+The download from Google Play is about 6 MB. It needs Android 8.0 or newer, and it runs on phones with 3 to 4 GB of RAM.
+
+### Why is Vits so small compared with other video editors?
+
+Most of what editors usually ship as files, Vits computes on the phone. Its 120 sound effects are synthesised in code when you tap them, its wipes are drawn by shaders, and it uses the phone's own hardware video codecs instead of bundling a media library.
+
+### Does a small app mean fewer features?
+
+Not here. Vits has a multi-track timeline, 111 transitions, 123 video effects, 72 text animations, keyframes, green screen, camera tracking, beat markers, brand kits and export up to 4K, as the phone allows.
+
+### Does Vits download extra content later?
+
+Only one thing: a small person-detection model, the first time camera tracking looks for people. Everything else is in the install, and editing and export work offline.
+
+## Small on purpose
+
+There's no trick to a small app, just a habit of asking, for every feature, whether it could be a recipe instead of a file. Most of the time the answer was yes.
+
+If Vits is the app you kept when your storage filled up, I'd like to hear what else is on that phone: iamvevaar@gmail.com.

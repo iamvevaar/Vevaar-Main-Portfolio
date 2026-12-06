@@ -58,6 +58,9 @@ companion for agents and LLMs.
 - [Brand kits on Android](https://www.vevaar.com/blog/brand-kit-video-editor-android):
   One brand per client in Vits: logos, intro, outro, music, fonts and colours
   placed in one tap, and a whole kit shared as one file.
+- [A video editor in about 6 MB](https://www.vevaar.com/blog/lightweight-video-editor-android-6-mb):
+  What is inside Vits byte by byte: sounds synthesised in code, wipes drawn by
+  shaders, the phone's own codecs, and what was left out to stay small.
 - [Putting Claude Code under a self-hosted SigNoz microscope](https://www.vevaar.com/blog/claude-code-signoz-dashboard):
   Claude Code emits OpenTelemetry; point it at a local SigNoz container for a
   private dashboard of every token, tool call, and quota tick.
