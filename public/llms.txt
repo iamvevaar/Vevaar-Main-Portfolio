@@ -55,6 +55,9 @@ companion for agents and LLMs.
   How Vits zooms in and follows a dancer, and camera tracking that would rather lose a subject than follow the wrong one.
 - [Edit to the beat on your phone](https://www.vevaar.com/blog/edit-video-to-music-beat-android):
   How Vits finds the beats in a song without AI, and how to fix them by tapping along.
+- [Brand kits on Android](https://www.vevaar.com/blog/brand-kit-video-editor-android):
+  One brand per client in Vits: logos, intro, outro, music, fonts and colours
+  placed in one tap, and a whole kit shared as one file.
 - [Putting Claude Code under a self-hosted SigNoz microscope](https://www.vevaar.com/blog/claude-code-signoz-dashboard):
   Claude Code emits OpenTelemetry; point it at a local SigNoz container for a
   private dashboard of every token, tool call, and quota tick.

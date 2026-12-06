@@ -15,6 +15,7 @@ import { VitsSlowMoBench } from "./infographics/VitsSlowMoBench";
 import { GraphemeSplit } from "./infographics/GraphemeSplit";
 import { DanceCamDemo } from "./infographics/DanceCamDemo";
 import { BeatMarkersDemo } from "./infographics/BeatMarkersDemo";
+import { DataTable } from "./infographics/DataTable";
 import { CodeBlock } from "./CodeBlock";
 
 export const mdxComponents = {
@@ -97,4 +98,5 @@ export const mdxComponents = {
   GraphemeSplit,
   DanceCamDemo,
   BeatMarkersDemo,
+  DataTable,
 };
