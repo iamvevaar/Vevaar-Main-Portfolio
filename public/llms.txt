@@ -67,6 +67,9 @@ companion for agents and LLMs.
 - [How to make a Hindi lyrical video on Android](https://www.vevaar.com/blog/hindi-lyrics-video-android):
   Step by step in Vits: type the lyrics in Devanagari, pick one of four lyric
   styles, sync each word by tapping along, and export with no watermark.
+- [Smooth slow motion without a slow-mo camera](https://www.vevaar.com/blog/smooth-slow-motion-android-optical-flow):
+  How Vits builds in-between frames with optical flow in GPU shaders, measured
+  against real frames (34.1 dB vs 26.0 dB for blending), and how to use speed curves.
 - [Putting Claude Code under a self-hosted SigNoz microscope](https://www.vevaar.com/blog/claude-code-signoz-dashboard):
   Claude Code emits OpenTelemetry; point it at a local SigNoz container for a
   private dashboard of every token, tool call, and quota tick.

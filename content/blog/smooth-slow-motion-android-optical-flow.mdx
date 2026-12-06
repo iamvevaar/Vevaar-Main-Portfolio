@@ -1,0 +1,101 @@
+---
+title: "Smooth Slow Motion on Android Without a Slow-Mo Camera: How Vits Invents the Missing Frames"
+description: "Vits, a free video editor for Android, makes smooth slow motion from ordinary 30 fps video using optical flow, computed in GPU shaders on the phone. Here is why slowed video stutters, how optical flow builds the in-between frames, how Vits measures it against real frames, and how to use it with speed curves."
+date: "2026-12-06"
+readingTime: "8 min read"
+tags: ["Vits", "Slow Motion", "Optical Flow", "Android", "Video Editing"]
+---
+
+**Vits makes smooth slow motion from normal 30 fps video by inventing the frames the camera never shot.** It uses optical flow: for every pair of real frames it works out how each pixel moved, then builds new frames along that motion. It all runs in GPU shaders on the phone, offline. In a test against real frames the camera did capture, Vits's optical flow scores 34.1 dB on average, against 26.0 dB for simple frame blending.
+
+Slow motion is one of the easiest effects to want and one of the hardest to fake. Slow a clip down in most editors and it turns into a slideshow. This post explains why, what [Vits](https://vits.vevaar.com) does about it, and how to get the smoothest result from footage you already have.
+
+## Why slowed video stutters
+
+A phone usually records 30 frames every second. Play that clip at half speed and one second of action has to fill two seconds of screen, so the editor needs 60 frames but only has 30.
+
+There are three ways to fill the gap:
+
+- **Repeat frames.** Show each frame twice. Cheap, but motion moves in visible steps, which is the stutter everyone recognises.
+- **Blend frames.** Mix two neighbouring frames together. Movement looks smoother, but anything moving becomes a see-through double image.
+- **Optical flow.** Work out where everything moved between the two frames, then draw a genuinely new frame with each thing halfway along its path. It's the closest software can get to frames the camera never shot.
+
+At quarter speed the problem is four times worse: three of every four frames have to come from somewhere.
+
+## How Vits measures it
+
+It's easy to say an interpolator "looks smooth". To check it properly, there's a test in the Vits repo built so the right answer is known.
+
+The test renders a 60 fps clip with known motion, throws away every other frame, and gives Vits only the remaining 30 fps. Vits then invents the missing frames, and each invented frame is compared with the real one it never saw. The score is PSNR, measured in decibels: higher means closer to the truth.
+
+<VitsSlowMoBench />
+
+For scale, re-encoding a real frame through the video encoder already costs something, so the best any method can score here is about 36.2 dB. Optical flow averages 34.1 dB with a worst frame of 31.0. Blending averages 26.0 and repeating frames 23.6.
+
+## How optical flow works in Vits
+
+The whole thing is written as GPU shaders, the small programs a phone's graphics chip runs for every pixel at once. That's what makes it possible on a phone at all.
+
+**Finding the motion.** For each pair of frames, Vits looks for motion in both directions, coarse to fine. It first compares tiny, shrunken copies of the frames, where even a big movement is only a few pixels, then refines the answer on bigger and bigger copies until it reaches full detail. At each level it uses a classic method called Lucas-Kanade, which also allows for small changes in brightness, cleans up outliers with a median filter, and smooths the result so neighbouring pixels move together sensibly.
+
+**Building the new frame.** To make the frame at, say, a quarter of the way between two real frames, Vits pushes the first frame forward a quarter of the way along its motion, and pulls the second frame back three quarters of the way along the reverse motion. Where two things land on the same spot, it keeps the one in front. Gaps that open up behind moving objects are filled in, and the two halves are combined with care around edges where one thing passes in front of another.
+
+**Paying once.** The motion between a pair of real frames is worked out once and kept. At quarter speed, three new frames come from one estimate, so slowing a clip down further doesn't multiply the cost.
+
+**Not inventing across a cut.** If too many pixels in a pair have no match in the other frame, that pair is treated as a scene cut and no in-between frames are invented there. Morphing one shot into another would look far worse than a plain cut.
+
+## Preview and export
+
+Optical flow at full quality is too heavy to run live while a preview plays, especially on a budget phone. An early version tried, and it stuttered. So the preview works differently from the export:
+
+- **In the preview**, Vits renders the smooth slow motion in the background, at preview size and with a lighter setting, and swaps it in when it's ready. Until then, the clip previews without smoothing, so you can keep editing.
+- **In the export**, it computes the flow again at higher quality, with a finer motion field and more refinement passes. An export can afford to take longer per frame; a preview can't.
+
+An automated check makes sure the two agree: it renders a slowed clip the way the preview does, exports the same clip, and compares them frame by frame.
+
+## How to use it
+
+1. Select a clip and open **Speed**.
+2. For a steady slow-down, set the speed below 1×. The slider runs from 0.1× to 100×.
+3. For a ramp, open **Curve** and pick a preset: Montage, Hero, Bullet, Jump Cut, Flash In or Flash Out. Or choose **Custom** and draw your own graph, with **+ Beat** points to line the ramp up with the music.
+4. Turn on **Smooth slow-mo** and choose optical flow for the smoothest result, or frame blending if you want it ready faster.
+5. Play the clip to check the ramp. The smooth version swaps into the preview once it's rendered.
+
+<Callout variant="tip">
+**Shoot at 60 fps when you can.** Optical flow fills gaps well, but smaller gaps are always easier. For a 30 fps export, a 60 fps clip slowed to half speed needs no invented frames at all, and at quarter speed it needs half as many as a 30 fps clip.
+</Callout>
+
+## Where it can still slip
+
+Optical flow is very good, but it isn't magic, and no method is. It's hardest when:
+
+- Something moves a very long way between two frames, like a fast spin or a hand whipping past the lens.
+- A new thing appears from behind another, so there's nothing in the earlier frame to move.
+- The picture is full of thin, repeating detail, like a fence or a striped shirt, where many matches look equally right.
+- The footage itself is heavily motion-blurred.
+
+If a shot shows warping, try a gentler speed, a shorter slowed section, or Blending for that one clip.
+
+## Questions about slow motion
+
+### How do I make smooth slow motion on Android without a slow-motion camera?
+
+Use Vits, a free video editor for Android. Select the clip, open Speed, slow it below 1× or pick a speed curve, and turn on Smooth slow-mo with optical flow. Vits creates the missing frames on the phone, and the export has no watermark.
+
+### What is the difference between frame blending and optical flow?
+
+Blending mixes two neighbouring frames, so moving objects look doubled. Optical flow works out how every pixel moved and draws a new frame with things partway along their path. In Vits's test, optical flow scores 34.1 dB against real frames, blending 26.0 dB.
+
+### Does Vits's slow motion work offline?
+
+Yes. Optical flow runs in GPU shaders on the phone. Nothing is uploaded.
+
+### Which speed curves does Vits have?
+
+Montage, Hero, Bullet, Jump Cut, Flash In, Flash Out and Custom, where you draw your own graph and add beat points.
+
+## Slow is a choice
+
+Slow motion works best when it's used once, at the moment that deserves it: the jump, the toss, the turn. Pick that one second, give it a Hero curve and optical flow, and leave the rest at normal speed.
+
+If you have a clip where the flow goes wrong, I'd like to see it: iamvevaar@gmail.com. Hard clips make the best tests.
