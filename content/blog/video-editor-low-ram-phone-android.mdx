@@ -1,0 +1,116 @@
+---
+title: "Video Editing on a 3 GB or 4 GB RAM Phone: How Vits Adapts to Budget Android Phones"
+description: "Vits is a free video editor for Android built to run on 3-4 GB RAM phones. It scores the phone on first launch, rations its video decoders, makes light preview copies of heavy clips, and lightens the preview only while it plays. Exports always use the original footage at full quality. Here is how each piece works, with real numbers from a budget phone."
+date: "2026-12-06"
+readingTime: "8 min read"
+tags: ["Vits", "Android", "Budget Phones", "Performance", "Video Editing"]
+---
+
+**Vits is a free video editor for Android that runs on phones with 3 to 4 GB of RAM.** It does that by measuring the phone on first launch and planning around what it finds: how many videos it can decode at once, when to make a lighter preview copy of a heavy clip, and how much graphics memory it may hold. On a budget phone the preview gets lighter while it plays. The export never does. Every export reads your original footage at full quality.
+
+Most editing apps are tested on the phones their developers carry. Plenty of people carry something much slower. If you've ever watched a preview freeze on a transition, or had an editor close itself halfway through an export, this post is about why that happens and what [Vits](https://vits.vevaar.com) does instead.
+
+## Why editors struggle on budget phones
+
+RAM gets the blame, but it's only part of it. A video editor leans on three scarce things at once:
+
+- **Hardware decoders.** Every video on your timeline needs a decoder running to show a frame. Phones have a fixed number of these, and a budget chip runs out quickly. Ask for one too many and the app either stalls or crashes.
+- **Graphics memory.** Transitions, overlays, blend modes and glass text all need frames held on the GPU. A budget GPU runs out fast.
+- **Storage.** Budget phones are usually nearly full. When storage runs low, Android quietly empties app caches, and an editor that keeps a half-made export there loses it.
+
+Vits treats all three as budgets to plan within, not things to hope for.
+
+## Step 1: score the phone
+
+On first launch Vits runs a short benchmark, about two seconds, that measures decoding, graphics, processor and storage speed. The result is a score, and the score sets a tier. Memory and processor cores put a ceiling on the tier, so a phone with a fast chip but little RAM doesn't get treated as high-end.
+
+The benchmark runs again only after an Android update or a change to the benchmark itself, and never while you're editing or exporting. Until it has run, Vits treats the phone as a low-end one, so it starts out cautious.
+
+## Step 2: ration the decoders
+
+Every video decoder in Vits goes through one gatekeeper. The rule is simple: **playback never waits.** Background jobs, like making thumbnails or preview copies, wait their turn, and if the preview needs a decoder, background work gives one back.
+
+If the phone's preferred decoder refuses a file, Vits falls back to the next one, all the way down to software decoding, rather than failing the import.
+
+## Step 3: light copies for the preview
+
+Some clips are simply too heavy for a budget phone to play smoothly: 4K footage, high frame rates on a low-end phone, 10-bit HDR from a flagship's camera, or files where the keyframes are far apart. For those, Vits makes a **preview copy** in the background, sized for your phone's tier.
+
+Three details make this cheap:
+
+1. The copy holds only the part of the clip your project uses, plus two seconds either side, not the whole file.
+2. Only the preview ever sees it. Export reads the original.
+3. Until the copy is ready, the preview shows the original, so you can keep working.
+
+## Step 4: lighten the preview only while it plays
+
+This one came from a real phone. On my Redmi Note 10 Lite, the first real-phone check showed green screen playing at 19 frames a second with every single frame late. The fix was to make heavy frames cheaper **only while the preview is playing**: transitions, blend modes, adjustment layers and glass text are composed at 60% size and scaled up, with text drawn on top afterwards so it stays sharp.
+
+Pause, and you see the full-quality frame. Export, and nothing is lightened. By default, only low-end phones use it.
+
+Here's what changed on the same phone, from one version to the next:
+
+<DataTable>
+<table>
+<thead><tr><th>Preview test</th><th>Before</th><th>After lightening</th></tr></thead>
+<tbody>
+<tr><td>Plain video</td><td>72 fps</td><td>88 fps</td></tr>
+<tr><td>Green screen</td><td>19 fps, 100% of frames late</td><td>28 fps, 65% late</td></tr>
+<tr><td>Glass, fire and sparkle text</td><td>36 fps</td><td>53 fps, 5% late</td></tr>
+<tr><td>Blend mode with a colour grade</td><td>31 fps, 30% late</td><td>37 fps, 8% late</td></tr>
+<tr><td>Premium transition</td><td>19 fps, 38% late</td><td>21 fps, 25% late</td></tr>
+</tbody>
+</table>
+</DataTable>
+
+That's one phone and one run each, and a single run is noisy. Green screen and the heaviest transitions still aren't smooth on that phone, and I'd rather say so than round it up. Green screen has had another fix since: the keyer now works at the size the picture is shown rather than at full size.
+
+## Step 5: step down when the phone gets hot
+
+A phone that plays fine for a minute can slow down once it heats up. While the preview plays, Vits watches for stutter, heat and memory warnings from Android, and steps its settings down a level when any of them show up. When things calm down, it recovers step by step.
+
+On low-end phones, background work also uses only half the processor cores, so the editor stays responsive while thumbnails and preview copies are being made.
+
+## Exports that survive a full phone
+
+Export is where a budget phone is most likely to give up, so it gets the most care:
+
+- **Nothing in progress lives in the cache.** An early test on a nearly full emulator lost a finished export because Android cleared the cache before it reached the gallery. Exports now work in the app's own storage, which Android doesn't touch.
+- **Untouched footage is copied, not re-encoded.** If part of your timeline shows a clip exactly as it was shot, Vits copies those frames straight into the export. That's faster, and it's one less thing for the encoder to do.
+- **A crash doesn't lose the export.** If the app is closed mid-export, the next launch offers **Try again** with the same settings.
+- **A bad start clears itself.** If Vits crashes twice within seconds of opening, it clears its helper caches (never your projects) and starts clean.
+
+## Tested on a low-end machine by default
+
+All of the automated checks in the repo run on an emulator set up like a budget phone: 4 cores, 2 GB of RAM, with Google's own apps switched off. It's scored as a low-end device, so every check runs the code path a budget phone takes. If something only works on a fast phone, the checks catch it.
+
+## Try it on your phone
+
+1. Install [Vits](https://play.google.com/store/apps/details?id=com.vits.app). It needs Android 8.0 or newer, and the download is about 6 MB.
+2. Open it once and let it settle for a couple of seconds. That's the phone being scored.
+3. Import your clips and edit as usual. If a clip is heavy, its preview copy is made in the background.
+4. Export in 1080p, or higher if your phone allows. The export uses your original footage.
+
+The [introduction post](/blog/vits-free-video-editor-android) covers what the editor can do, and [where its 6 MB goes](/blog/lightweight-video-editor-android-6-mb) explains how it stays small.
+
+## Questions about budget phones
+
+### Is there a video editor for a 3 GB or 4 GB RAM Android phone?
+
+Yes. Vits is a free video editor for Android built for 3-4 GB RAM phones. It measures the phone on first launch, lightens the preview while playing on low-end phones, and always exports at full quality. It needs Android 8.0 or newer.
+
+### Will my export look worse on a budget phone?
+
+No. The lighter preview and the preview copies only affect what you see while editing. Every export reads your original footage at the quality you chose.
+
+### Why does my video editor lag or crash on a cheap phone?
+
+Usually because it asks for more video decoders or graphics memory than the phone has. Vits rations decoders, makes light preview copies of heavy clips, and steps its settings down when the phone heats up or runs short of memory.
+
+### Does Vits work offline on a budget phone?
+
+Yes. Editing, preview and export all happen on the phone. There's no sign-in and no watermark.
+
+## Built for the phone people own
+
+The best test for a video editor in India isn't the fastest phone on the market. It's the four-year-old one with a cracked corner and 2 GB of free space. If Vits struggles on yours, tell me the phone model at iamvevaar@gmail.com. The Redmi report above is the reason the lighter preview exists.
