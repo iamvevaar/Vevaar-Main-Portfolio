@@ -64,6 +64,9 @@ companion for agents and LLMs.
 - [Video editing on a 3-4 GB RAM phone](https://www.vevaar.com/blog/video-editor-low-ram-phone-android):
   How Vits scores the phone, rations decoders, makes preview copies and lightens
   the preview while playing, with real numbers from a Redmi Note 10 Lite.
+- [How to make a Hindi lyrical video on Android](https://www.vevaar.com/blog/hindi-lyrics-video-android):
+  Step by step in Vits: type the lyrics in Devanagari, pick one of four lyric
+  styles, sync each word by tapping along, and export with no watermark.
 - [Putting Claude Code under a self-hosted SigNoz microscope](https://www.vevaar.com/blog/claude-code-signoz-dashboard):
   Claude Code emits OpenTelemetry; point it at a local SigNoz container for a
   private dashboard of every token, tool call, and quota tick.
