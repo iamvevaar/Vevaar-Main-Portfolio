@@ -16,7 +16,8 @@ import { GraphemeSplit } from "./infographics/GraphemeSplit";
 import { DanceCamDemo } from "./infographics/DanceCamDemo";
 import { BeatMarkersDemo } from "./infographics/BeatMarkersDemo";
 import { DataTable } from "./infographics/DataTable";
-import { PhoneShot, PhoneShots } from "./infographics/PhoneShot";
+import { PhoneShot } from "./infographics/PhoneShot";
+import { PhoneShots } from "./infographics/PhoneShots";
 import { CodeBlock } from "./CodeBlock";
 
 export const mdxComponents = {

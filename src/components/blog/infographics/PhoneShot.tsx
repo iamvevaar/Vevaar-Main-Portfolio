@@ -46,12 +46,3 @@ export function PhoneShot({
     </figure>
   );
 }
-
-// Two or three shots side by side on wide screens, stacked on phones.
-export function PhoneShots({ children }: { children: ReactNode }) {
-  return (
-    <div className="my-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 [&_figure]:max-w-[260px]">
-      {children}
-    </div>
-  );
-}
