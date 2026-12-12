@@ -58,8 +58,14 @@ An automated check makes sure the two agree: it renders a slowed clip the way th
 1. Select a clip and open **Speed**.
 2. For a steady slow-down, set the speed below 1×. The slider runs from 0.1× to 100×.
 3. For a ramp, open **Curve** and pick a preset: Montage, Hero, Bullet, Jump Cut, Flash In or Flash Out. Or choose **Custom** and draw your own graph, with **+ Beat** points to line the ramp up with the music.
-4. Turn on **Smooth slow-mo** and choose optical flow for the smoothest result, or frame blending if you want it ready faster.
-5. Play the clip to check the ramp. The smooth version swaps into the preview once it's rendered.
+4. Turn on **Smooth slow-mo** and choose **Optical flow** for the smoothest result, or **Frame blending** if you want it ready faster.
+5. To shape a curve, tap the chosen preset again to open its graph. Drag the points, add **+ Beat** points, and play the clip to check the ramp. The smooth version swaps into the preview once it's rendered.
+
+<PhoneShots>
+<PhoneShot src="/blog/smooth-slow-motion-android-optical-flow/01-speed-optical-flow.webp" alt="Vits Speed panel with a volleyball clip slowed to 0.35x, duration 7.8 s to 22.4 s, Smooth slow-mo on and Optical flow selected" caption="Normal tab: slide below 1x, turn on Smooth slow-mo, pick Optical flow." />
+<PhoneShot src="/blog/smooth-slow-motion-android-optical-flow/02-curve-hero.webp" alt="Vits Speed panel on the Curve tab with presets None, Custom, Montage, Hero and Bullet, Hero selected" caption="Curve tab: pick a preset. Hero slows the middle of the clip." />
+<PhoneShot src="/blog/smooth-slow-motion-android-optical-flow/03-curve-graph.webp" alt="The Hero speed curve graph in Vits from 0.1x to 10x with draggable points and + Beat, Delete and Reset buttons" caption="Tap Hero again for its graph: drag points between 0.1x and 10x." />
+</PhoneShots>
 
 <Callout variant="tip">
 **Shoot at 60 fps when you can.** Optical flow fills gaps well, but smaller gaps are always easier. For a 30 fps export, a 60 fps clip slowed to half speed needs no invented frames at all, and at quarter speed it needs half as many as a 30 fps clip.
