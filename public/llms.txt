@@ -55,6 +55,9 @@ companion for agents and LLMs.
   How Vits zooms in and follows a dancer, and camera tracking that would rather lose a subject than follow the wrong one.
 - [Edit to the beat on your phone](https://www.vevaar.com/blog/edit-video-to-music-beat-android):
   How Vits finds the beats in a song without AI, and how to fix them by tapping along.
+- [How to add captions to a video on Android](https://www.vevaar.com/blog/add-captions-to-video-android):
+  Step by step with screenshots: type captions as the video plays or import an
+  SRT/VTT file in Vits, style them all at once, fix timing, export burned in.
 - [Brand kits on Android](https://www.vevaar.com/blog/brand-kit-video-editor-android):
   One brand per client in Vits: logos, intro, outro, music, fonts and colours
   placed in one tap, and a whole kit shared as one file.
