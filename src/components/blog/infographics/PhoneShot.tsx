@@ -11,7 +11,7 @@ export function PhoneShot({
   caption,
   step,
   width = 540,
-  height = 1115,
+  height = 1134,
 }: {
   src: string;
   alt: string;
