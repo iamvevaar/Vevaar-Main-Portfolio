@@ -26,6 +26,13 @@ On first launch Vits runs a short benchmark, about two seconds, that measures de
 
 The benchmark runs again only after an Android update or a change to the benchmark itself, and never while you're editing or exporting. Until it has run, Vits treats the phone as a low-end one, so it starts out cautious.
 
+You can see what Vits found, and run a fuller check yourself: tap the **speedometer** at the top of Home to open **Performance check**. It shows the phone's class and score, how many videos it can decode at once, and, after **Run check** (about two minutes), how smoothly heavy previews and exports actually run on that phone.
+
+<PhoneShots>
+<PhoneShot src="/blog/video-editor-low-ram-phone-android/01-performance-check.webp" alt="Vits Performance check screen showing the phone classed as Budget with a score of 5.9 of 10, 1.9 GB of memory, 6 videos decoded at once and 4K video up to 60 fps" caption="Performance check on the test emulator, which is set up like a budget phone: classed Budget, 5.9 of 10." />
+<PhoneShot src="/blog/video-editor-low-ram-phone-android/02-check-results.webp" alt="Vits Performance check results listing preview frame rates and stutter for chroma key, video overlays, a premium transition, glass and fire text and colour grading, plus export speed" caption="After Run check: frame rate and stutter for each heavy preview, and export speed. These numbers are from the emulator, not a real phone." />
+</PhoneShots>
+
 ## Step 2: ration the decoders
 
 Every video decoder in Vits goes through one gatekeeper. The rule is simple: **playback never waits.** Background jobs, like making thumbnails or preview copies, wait their turn, and if the preview needs a decoder, background work gives one back.
