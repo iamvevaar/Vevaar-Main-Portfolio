@@ -22,7 +22,10 @@ export function PhoneShot({
 }) {
   return (
     <figure className="mx-auto w-full max-w-[280px]">
-      <div className="relative overflow-hidden rounded-[2rem] border-[6px] border-neutral-800 bg-black shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]">
+      {/* The shots have their status and gesture bars cropped, so the app's own
+          top bar touches the edge. The padding (in the app's background colour)
+          stands in for those bars, so the rounded corners only clip empty space. */}
+      <div className="relative overflow-hidden rounded-[2rem] border-[6px] border-neutral-800 bg-[#0e0e0d] px-[3px] pt-6 pb-4 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]">
         <Image
           src={src}
           alt={alt}
