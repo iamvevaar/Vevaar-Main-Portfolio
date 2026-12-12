@@ -2,6 +2,7 @@
 title: "Edit to the Beat on Your Phone: How Vits Finds the Beats in a Song Without AI"
 description: "Vits, a free video editor for Android, finds the beats in your song and puts beat markers on the timeline, so cuts, texts and effects land on the beat. Here is how the beat finder works with plain signal processing, on the phone and offline, and how to fix it by tapping along when a song fools it."
 date: "2026-11-20"
+updated: "2026-12-12"
 readingTime: "8 min read"
 tags: ["Vits", "Beat Sync", "Music", "Android", "Video Editing"]
 ---
@@ -14,27 +15,34 @@ This post is the one I wish I'd read before writing the beat finder in [Vits](ht
 
 ## Choose the part of the song first
 
-When you pick a song in Vits, it doesn't get dropped onto the timeline straight away. It opens on a sheet that shows the whole song as a waveform, with a window over the part you'll use.
+When you pick a song in Vits (**Audio**, then **Music**), it doesn't get dropped onto the timeline straight away. It opens on a sheet that shows the song as a waveform, with a window over the part you'll use.
 
 - **Video** sizes the window to your video's length.
 - **15 s**, **30 s** and **60 s** match the usual Reel and Short lengths.
 - **Whole song** takes all of it.
-- **Reset** puts a video-length window over the loudest stretch of the song.
+- **↺** puts a video-length window over the loudest stretch of the song.
 
-Drag the window to the part you want, press **Play** to hear it, then **Add music**. Plenty of songs bury their best 30 seconds somewhere past the first minute, and this is where you go and get them.
+Drag the window to the part you want and press play to hear it. Plenty of songs bury their best 30 seconds somewhere past the first minute, and this is where you go and get them. **Volume**, **Fade in** and **Fade out** sit right under it, and the tick adds the song.
 
 ## Beat markers
 
-On the same sheet is a switch: **Add beat markers**. While the sheet is open, Vits reads the song and shows what it found, for example "128 BPM · found by Vits". Leave it on, and the song arrives on the timeline with a dot on every beat.
+Under the fades is **Beats**. It opens a close-up of the song under a fixed playhead, with an **Auto beats** switch. Turn it on and Vits reads the song, shows the tempo it found (for example "120 BPM"), and puts a numbered flag on every beat.
+
+<PhoneShots>
+<PhoneShot src="/blog/edit-video-to-music-beat-android/01-music-sheet.webp" alt="The Vits music sheet for a song, with a waveform window set to the video's 15.7 seconds, length chips Video, 15 s, 30 s, 60 s and Whole song, Volume, Fade in, Fade out and a Beats button" caption="Pick the part of the song, set volume and fades, then open Beats." />
+<PhoneShot src="/blog/edit-video-to-music-beat-android/02-auto-beats.webp" alt="The Vits Beats panel with Auto beats on at 120 BPM and numbered flags 1 to 4 on the song's waveform, plus a big flag button to drop your own" caption="Auto beats reads the song and flags each beat. The big button drops a flag of your own." />
+</PhoneShots>
 
 <BeatMarkersDemo />
 
-Amber dots are the beats Vits found. Pink ones are beats you placed or moved yourself, so you can always tell the two apart.
-
-The dots do real work once they're there:
+Tick, tick again, and the song lands on the music row with a dot on every beat. The dots do real work once they're there:
 
 - **Everything snaps to them.** The timeline is magnetic. Drag a text, overlay, effect or sound, or trim its edge, and it sticks to a beat marker when it gets close, with a small haptic tick on each catch. Putting a title on the drop becomes a drag and a tick.
 - **Beat effects follow the music.** Effects in the beat group pulse in time with the song's beats.
+
+<PhoneShots>
+<PhoneShot src="/blog/edit-video-to-music-beat-android/03-beat-dots.webp" alt="A song on the music row of the Vits timeline with a dot under every beat, below a street dance clip" caption="Beat dots on the music row. Anything you drag snaps to them." />
+</PhoneShots>
 
 ## How it finds the beats
 
@@ -58,25 +66,20 @@ My test set is six songs from my own library, from 88 to 130 BPM.
 
 ## When it gets the beat wrong
 
-No beat finder is right about every song. A slow ballad, a song with a long intro, or a track with no drums can all fool it. So every song on the timeline (sound effects aside) has a **Beats** tool, also reachable from **Edit beats** on the music sheet, with three tabs.
+No beat finder is right about every song. A slow ballad, a song with a long intro, or a track with no drums can all fool it. So the beats are yours to fix, in the same Beats panel. Select a song on the timeline and its **Beats** tool opens it again.
 
-**Tap along.** Press play and tap the big **TAP** button on every beat. With **Pull to the nearest hit** on, each tap moves to the real drum hit within 70 ms of your finger, so your timing only has to be close. After four steady taps Vits offers **Fill the rest** at your tempo, and you're done.
+- **Drop your own.** Press play and tap the flag button on the beats you hear. Each flag lands at the moment your finger goes down. Where one of your flags is within 120 ms of a beat Vits found, yours wins.
+- **Remove one.** Tap a flag to take it away.
+- **Start over.** **↺** clears the flags you dropped in that part of the song.
+- **Skip the finder.** Auto beats is off until you turn it on, so you can tap out every beat yourself, which is often the quickest way for a song you know well.
 
-**Edit.** Tap the waveform to add a beat, tap a beat to remove it, drag one to move it, or use **+ Beat at playhead**. **Reset to found** goes back to what Vits found.
-
-**Tempo.** Keep **Every beat**, **Every 2nd** or only **Every bar**, which is useful when every beat is too many cuts. If the tempo is off by half or double, **½× slower** and **2× faster** fix it in one tap.
-
-<Callout variant="tip">
-**Half or double is the most common mistake** any beat finder makes, because a song at 140 BPM also has a perfectly steady pulse at 70. If the markers feel twice as busy as the music, tap 2× in the Tempo tab and keep going.
-</Callout>
-
-If a song has no steady beat at all, the sheet says so ("No steady beat found · tap your own") instead of guessing.
+The **✕** undoes everything you did in the panel, and the tick keeps it.
 
 ## Try it on your next Reel
 
 1. Open [Vits](https://play.google.com/store/apps/details?id=com.vits.app), set a 9:16 canvas and add your clips.
-2. Tap **Music**, pick a song, choose **30 s** and drag the window to the best part.
-3. Leave **Add beat markers** on and tap **Add music**.
+2. Tap **Audio**, then **Music**, pick a song, choose **30 s** and drag the window to the best part.
+3. Open **Beats**, turn on **Auto beats**, tick, and tick again to add the song.
 4. Drag your texts, overlays and effects into place. Each one ticks onto a beat as you drag, and so does its edge when you trim it.
 5. Export in 1080p. No watermark.
 
@@ -98,7 +101,7 @@ Yes. The song is analysed on your phone and never uploaded.
 
 ### What if the beat markers are wrong?
 
-Open the Beats tool. Tap along to the song and let Vits fill in the rest, drag individual beats, or halve or double the tempo in one tap.
+Select the song and open its Beats tool. Tap a wrong flag to remove it, press play and drop your own with the flag button, or clear your flags with ↺ and start again.
 
 ## Count it in
 
