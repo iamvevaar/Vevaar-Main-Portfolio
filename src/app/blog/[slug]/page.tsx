@@ -99,6 +99,11 @@ export default async function BlogPost({
       sameAs: [...SOCIALS],
     },
     publisher: { "@id": `${SITE.url}/#person` },
+    // Vits posts name the app (defined in the root layout) as their subject,
+    // so engines read them as pages about Vits, not loose mentions.
+    ...(frontmatter.tags?.includes("Vits") && {
+      about: { "@id": "https://vits.vevaar.com/#app" },
+    }),
   };
 
   return (

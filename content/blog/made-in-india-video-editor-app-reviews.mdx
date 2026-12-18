@@ -1,0 +1,136 @@
+---
+title: "A Made-in-India Video Editor, in Its Users' Words: What the Early Play Store Reviews Say About Vits"
+description: "Vits is a free Android video editor made in India by one developer. Its early Google Play reviews came from phones like the Realme 5, Redmi 6A and a 2016 Galaxy S7 edge, and from people writing in Arabic and Indonesian. Here is what they praised, what they asked for, and the part of the app behind each comment."
+date: "2026-12-18"
+readingTime: "6 min read"
+tags: ["Vits", "Made in India", "Video Editor", "Android", "Build in Public"]
+---
+
+The first commit in the Vits repo is dated 3 October 2026. Twenty-four days later, a stranger left a review on Google Play with no text at all. Three days after that came one with words in it:
+
+> "this app is really good which helped me in my video editing on my less powerful hardware"
+
+I had spent a month trying to write the pitch for an Indian video editor that runs on ordinary phones. Someone on a Redmi wrote it for me in one line, lowercase, no full stop.
+
+This post is a walk through the early reviews of [Vits](https://vits.vevaar.com): who left them, on which phones, and what they were reacting to. A new app from an Indian solo developer has to earn its first bit of trust from people who have never heard of it, and reviews are where you can watch that happen.
+
+## What is Vits? A video editor made in India
+
+**Vits is a free video editor for Android, made in India by Gautam Suthar (Vevaar).** The download is about 6 MB. It edits, previews and exports entirely on the phone, so it works offline and never uploads your footage. There's no sign-in and no watermark on any export. It's built to run on 3-4 GB RAM phones, and the app itself runs in nine languages: English, Spanish and seven Indian ones (हिन्दी, বাংলা, मराठी, తెలుగు, தமிழ், ગુજરાતી, ಕನ್ನಡ).
+
+<StatCounter value="6" label="MB download" />
+<StatCounter value="9" label="app languages" />
+<StatCounter value="0" label="watermarks" />
+<StatCounter value="0" label="sign-ins" />
+
+## Does Vits run on old phones? The phones behind the reviews
+
+The Play Console export lists the phone each review was written on. I expected mostly recent mid-range phones. The list is older and cheaper than that:
+
+<DataTable>
+<table>
+<thead><tr><th>Phone</th><th>What its owner wrote</th></tr></thead>
+<tbody>
+<tr><td>Samsung Galaxy S7 edge (2016)</td><td>"جيد جدا حمل وعليا الضمان" (Arabic: "Very good. Download it, I'll vouch for it.")</td></tr>
+<tr><td>Realme 5</td><td>"easy to use and nice transation"</td></tr>
+<tr><td>Redmi 6A</td><td>A list of things to add and fix (more on that below)</td></tr>
+<tr><td>Samsung Galaxy A04</td><td>"good app in such a less size"</td></tr>
+<tr><td>Google Pixel 6a</td><td>"Really nice and easy-to-use editing app."</td></tr>
+</tbody>
+</table>
+</DataTable>
+
+The Galaxy S7 edge is the one that made me stop scrolling. It came out in 2016 and its last big update was Android 8, which happens to be the oldest version Vits supports. Someone is editing video on a ten-year-old phone, in Arabic, with an app built in India, and liked it enough to vouch for it.
+
+## "Friendly for 🥔 phones"
+
+The theme that comes up most is size and weak hardware:
+
+> "I like this application, it is friendly for 🥔 phones 👍"
+
+> "good app in such a less size"
+
+> "helped me in my video editing on my less powerful hardware"
+
+None of them mention a feature by name. They mention that the app *ran*. For a lot of people in India that's the first filter: an editor that crashes on export or freezes on a transition never gets a second try, however many effects it has.
+
+That part of Vits is engineering, not luck. On first launch it scores the phone, then plans around what it finds: how many videos it can decode at once, when to make a lighter preview copy of a heavy clip, and when to step down because the phone is getting hot. The export always reads the original footage at full quality. The [budget phone post](/blog/video-editor-low-ram-phone-android) has the details and real numbers, and [where the 6 MB goes](/blog/lightweight-video-editor-android-6-mb) explains how the download stays that small.
+
+## "Not forced to purchase or watermark"
+
+The longest review so far, written on 21 November:
+
+> "After so many searching, found an app which is full featured loaded, easy to use and not forced to purchase or watermark. No compromise with audio and video quality. Hats pup to developer."
+
+"After so many searching" is the line I keep coming back to. It describes the usual path: install an editor, cut a Reel, hit export, find a logo stamped in the corner or a paywall in front of the transition you used. Uninstall, try the next one.
+
+Vits doesn't put a watermark on any export, at any resolution. The transitions, effects and text animations are all in the free app. That rule was written down before most of the features existed, and the [introduction post](/blog/vits-free-video-editor-android) has the full list it was built against.
+
+## Reviews from outside India
+
+A made-in-India app reaching people outside India wasn't something I planned for this early. Two reviews are in Arabic, and two came from Indonesian-language phones:
+
+<DataTable>
+<table>
+<thead><tr><th>Review</th><th>In English</th></tr></thead>
+<tbody>
+<tr><td>"رهيب"</td><td>"Awesome."</td></tr>
+<tr><td>"جيد جدا حمل وعليا الضمان"</td><td>"Very good. Download it, I'll vouch for it."</td></tr>
+<tr><td>"bagus, tapi agak ngelag gituu"</td><td>"Good, but it lags a bit."</td></tr>
+</tbody>
+</table>
+</DataTable>
+
+The Indonesian review came with its phone model attached, and smoother playback on phones like it is coming in a future update. Running well on budget hardware is what Vits was built for, so a report like this gets fixed, not filed.
+
+The app's interface isn't in Arabic or Indonesian yet. Spanish is the only language from outside India so far. These reviewers used it in English anyway.
+
+## What people asked for
+
+Two reviews are requests, and they read like a to-do list.
+
+From a Redmi 6A, on version 0.106.2:
+
+> "shape add and 3d camera and null export problem issue fixed."
+
+From a Redmi 9A, the same week:
+
+> "it's amazing please add cutout option and more fonts and text animations in it text styles and animation for the clips i love it!!!"
+
+There are 72 text animations in Vits today, and the second reviewer wants more. That's a good kind of request. It means the ones that exist got used.
+
+And one from a Pixel 6a, which I've decided to treat as a contract:
+
+> "Hope it blows up soon just don't forget the early users when it does! 😄💯"
+
+<Callout variant="info">
+**Found a bug or want a feature?** A Play review works, and so does an email to iamvevaar@gmail.com. Include your phone model and what you were doing when it went wrong. Reports like that are what decide the next fix.
+</Callout>
+
+## Questions people ask
+
+### Is there a video editor app made in India?
+
+Yes. Vits is a free video editor for Android made in India by Gautam Suthar (Vevaar). It has a multi-track timeline, 111 transitions, 126 video effects, keyframes and green screen. It works offline, needs no sign-in and never adds a watermark. The download is about 6 MB.
+
+### Who makes the Vits video editor?
+
+Vits is made by Gautam Suthar, an Indian developer who publishes as Vevaar. Its website is [vits.vevaar.com](https://vits.vevaar.com), and it's on Google Play as "VITS Mobile Video Editor".
+
+### Does Vits work on old or low-end Android phones?
+
+It's built for them. Vits needs Android 8.0 or newer and is designed for 3-4 GB RAM phones. Early reviews came from phones like the Realme 5, Redmi 6A, Galaxy A04 and a 2016 Galaxy S7 edge.
+
+### Does Vits add a watermark or ask you to pay?
+
+No. There's no watermark on any export, and the transitions, effects and text animations are part of the free app. There's no sign-in either.
+
+### Which languages does Vits support?
+
+The app runs in English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada and Spanish. Its letter-by-letter text animation keeps Hindi and other Indian conjuncts whole.
+
+## To the person on the Galaxy S7 edge
+
+Thank you for vouching for it. If you ever want to tell me what you edit on that phone, the email above reaches me directly. Everyone else: if Vits fits on your phone and does what you need, a review is the most useful thing you can leave. Since version 0.106 the app may ask for one after you've saved a few exports, never in the middle of an edit, and at most once a month.
+
+[Get Vits on Google Play](https://play.google.com/store/apps/details?id=com.vits.app&referrer=utm_source%3Dvevaar.com%26utm_medium%3Dblog%26utm_campaign%3Dmade-in-india-video-editor-app-reviews)
