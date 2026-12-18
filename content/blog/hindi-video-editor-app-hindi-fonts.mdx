@@ -1,0 +1,138 @@
+---
+title: "A Hindi Video Editor App for Android, With 9 Hindi Fonts and the Whole App in Hindi"
+description: "Vits is a free Android video editor that runs entirely in Hindi, ships 9 fonts that cover Devanagari (Poppins, Hind, Mukta, Baloo, Teko, Rozha, Yatra, Kalam, Amita), and keeps Hindi words whole when they animate. Here is how to switch the app to Hindi, write Hindi text on a video, and style it, offline and with no watermark."
+date: "2026-12-18"
+readingTime: "7 min read"
+tags: ["Vits", "Hindi", "Fonts", "Android", "Video Editing", "Made in India"]
+---
+
+**Vits is a free video editor for Android that works fully in Hindi.** Every screen, button and message can be switched to हिन्दी, and the app bundles 9 fonts that draw Devanagari properly: Poppins, Hind, Mukta, Baloo, Teko, Rozha, Yatra, Kalam and Amita. Hindi text keeps its conjuncts whole when it animates, exports carry no watermark, and the whole thing works offline on a 3-4 GB RAM phone.
+
+Hindi support in most editors stops at "the text box accepts Devanagari". Type धूल उड़े into one and you'll often get a Latin-only font with Hindi borrowed from the phone, so English and Hindi on the same line look like two different apps glued together. Animate it letter by letter and the matras and half-letters fall off.
+
+I built [Vits](https://vits.vevaar.com) in India for people who write in Hindi or Hinglish every day, so Hindi had to work everywhere, from the first screen to the export.
+
+## Can you use the whole app in Hindi?
+
+Yes. Tap the **language icon** (文A) at the top right of Home and pick **हिन्दी**. The switch happens right away, without restarting the app, and it doesn't touch your phone's own language.
+
+<PhoneShots>
+<PhoneShot src="/blog/hindi-video-editor-app-hindi-fonts/01-language-hindi.webp" alt="Vits language screen in Hindi, titled भाषा, with हिन्दी selected and the other options English, Español, বাংলা, मराठी, తెలుగు, தமிழ், ગુજરાતી and ಕನ್ನಡ each written in its own script" caption="The language screen, already in Hindi. Each language is written in its own script." />
+<PhoneShot src="/blog/hindi-video-editor-app-hindi-fonts/02-home-hindi.webp" alt="Vits Home screen in Hindi showing नया प्रोजेक्ट, किसी से प्रोजेक्ट मिला है, the ब्रांड row and a project from Rupali Studio" caption="Home in Hindi: नया प्रोजेक्ट to start, and the line under the logo reads 111 ट्रांज़िशन, सब मुफ़्त।" />
+</PhoneShots>
+
+Hindi isn't the only option. The app runs in nine languages: English, Spanish and seven Indian ones.
+
+<DataTable>
+<table>
+<thead><tr><th>Language</th><th>Shown in the app as</th></tr></thead>
+<tbody>
+<tr><td>Hindi</td><td>हिन्दी</td></tr>
+<tr><td>Bengali</td><td>বাংলা</td></tr>
+<tr><td>Marathi</td><td>मराठी</td></tr>
+<tr><td>Telugu</td><td>తెలుగు</td></tr>
+<tr><td>Tamil</td><td>தமிழ்</td></tr>
+<tr><td>Gujarati</td><td>ગુજરાતી</td></tr>
+<tr><td>Kannada</td><td>ಕನ್ನಡ</td></tr>
+<tr><td>English, Spanish</td><td>English, Español</td></tr>
+</tbody>
+</table>
+</DataTable>
+
+The editor's own words are in Hindi too: स्प्लिट, हटाएँ, कॉपी, आवाज़ along the bottom bar, and एक्सपोर्ट at the top. Nothing falls back to English halfway through an edit.
+
+## Which Hindi fonts does Vits have?
+
+Vits bundles 10 fonts, and 9 of them carry their own Devanagari letters:
+
+<DataTable>
+<table>
+<thead><tr><th>Font</th><th>What it looks like</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Poppins</td><td>Clean, round, modern sans</td><td>Titles and everyday captions (the default)</td></tr>
+<tr><td>Hind</td><td>Plain and very readable</td><td>Subtitles, long lines</td></tr>
+<tr><td>Mukta</td><td>Open and friendly</td><td>Captions, explainers</td></tr>
+<tr><td>Baloo</td><td>Soft, rounded, playful</td><td>Kids, food, fun Reels</td></tr>
+<tr><td>Teko</td><td>Tall and condensed</td><td>Sports, gym, bold headlines</td></tr>
+<tr><td>Rozha</td><td>Heavy, high-contrast serif</td><td>Posters, cinematic titles</td></tr>
+<tr><td>Yatra</td><td>Hand-painted, signboard style</td><td>Desi, festive, street-style edits</td></tr>
+<tr><td>Kalam</td><td>Handwritten</td><td>Shayari, notes, personal vlogs</td></tr>
+<tr><td>Amita</td><td>Calligraphic</td><td>Weddings, devotional, greetings</td></tr>
+</tbody>
+</table>
+</DataTable>
+
+The tenth, **Bebas Neue**, is Latin capitals only. On Android 10 and newer, any Hindi you type in Bebas Neue is drawn in Teko, which matches its tall shape.
+
+Because each of the nine has Latin and Devanagari designed together, a Hinglish line like "Monday ka मूड" reads as one font instead of two. Bengali, Tamil and the other Indian scripts use the phone's own Noto fonts, with the same care when they animate.
+
+Every font tile in the picker shows **Aa अक्ष**, so you see how the Hindi looks before you choose. The क्ष is there on purpose: it's a conjunct, and it's the first thing to break in a font that handles Hindi badly.
+
+<PhoneShots>
+<PhoneShot src="/blog/hindi-video-editor-app-hindi-fonts/03-hindi-lyric-fonts.webp" alt="Vits editor with the Hindi lyric धूल उड़े या तूफ़ान आए on a volleyball clip, and the Font tab open showing tiles labelled Aa अक्ष for Poppins, Hind, Mukta and Baloo" caption="A Hindi lyric in the editor, with the Font tab open. Each tile previews अक्ष in that font." />
+</PhoneShots>
+
+<Callout variant="tip">
+**Want your own font?** Add it to a brand's kit (the Font kind takes a font file from your phone), and it appears at the front of the Font tab for every project under that brand. The [brand kit guide](/blog/brand-kit-video-editor-android) shows how.
+</Callout>
+
+## How do you write Hindi text on a video?
+
+1. Open your project, tap **जोड़ें** (Add) and choose **Text**.
+2. Type with your phone's keyboard. A Hindi layout works, and so does typing in English letters with transliteration on: "dhool" becomes धूल.
+3. Tap the **Font** tab and pick one of the nine Devanagari fonts.
+4. Tap **Style** for colour, opacity, a background box, an outline in any colour, a shadow, and letter and line spacing.
+5. Drag the text where you want it, pinch to resize, and drag its edges on the timeline to set how long it stays.
+
+Hindi text needs a little more line spacing than English, because matras sit above the line and below it. If ि or ु touch the line above, raise the line spacing a step.
+
+## Does Hindi text break when it animates?
+
+Not in Vits. There are 72 text animations, and the letter-by-letter ones split Hindi the way a reader sees it: क्ष, स्त्र and ज्ञ each move as one letter, and a matra stays on its consonant. Most phones split Hindi by code points instead, which is why a half-letter can fly in on its own in other apps. The [letter-by-letter post](/blog/hindi-text-animation-letter-by-letter) explains the Unicode rule behind it.
+
+The **Wipe** animation reveals text left to right with a moving edge rather than one letter at a time, so a half-formed conjunct never appears even for a frame.
+
+Moving letters also get **automatic motion blur**, so a fast Hindi title looks filmed rather than slid.
+
+## Can you make one Hindi word stand out?
+
+Yes, with **word styles**. Select a word inside a text and give it its own colour, font, size, bold, outline or a highlighter mark, while the rest of the line stays as it is. That's the usual Reels look of "आज का **सबसे बड़ा** सवाल" with two words in yellow, done without stacking a second text box on top.
+
+## Hindi lyrics and captions
+
+The same fonts and splitting carry over to the two places Hindi gets used most:
+
+- **Lyrical videos.** Type the song's words in Devanagari, pick one of 4 lyric styles, and tap along to the song to sync each word. The Hindi lyric in the screenshot above is one. The [Hindi lyrical video guide](/blog/hindi-lyrics-video-android) walks through it, and the [lyrical video maker](https://vits.vevaar.com/lyrical-video-maker/) page has examples.
+- **Captions.** Type Hindi captions while the video plays, or import an SRT or VTT file, then pick one style and font for all of them. Vits doesn't listen to the audio, so it won't write captions for you; it gives you a fast way to type them or bring in a file. See [adding captions on Android](https://vits.vevaar.com/add-captions-to-video/).
+
+## Questions about Hindi in Vits
+
+### Which video editor app has Hindi fonts?
+
+Vits, a free video editor for Android, bundles 9 fonts with Devanagari: Poppins, Hind, Mukta, Baloo, Teko, Rozha, Yatra, Kalam and Amita. Each one is designed for Latin and Hindi together, so Hinglish text looks like one font. You can also add your own font through a brand kit.
+
+### Is there a video editing app in Hindi language?
+
+Yes. Vits can switch its whole interface to Hindi from the language icon on Home, without changing your phone's language. It also runs in Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, English and Spanish.
+
+### How do I add Hindi text to a video on Android?
+
+In Vits, tap Add, then Text, and type with a Hindi keyboard or English-letter transliteration. Pick a Devanagari font on the Font tab, style it on the Style tab, and drag it into place. The export has no watermark.
+
+### Will Hindi letters break when I animate the text?
+
+Not in Vits. Its letter-by-letter animations keep conjuncts like क्ष and स्त्र whole and keep each matra on its consonant, on any Android version it supports (Android 8.0 and newer).
+
+### Does Vits work for Marathi, Bengali and other Indian languages?
+
+Yes. Marathi uses the same Devanagari fonts as Hindi. Bengali, Telugu, Tamil, Gujarati and Kannada text uses the phone's Noto fonts and gets the same conjunct-safe animation, and the app's interface is available in all of them.
+
+### Is Vits free?
+
+Yes. Vits is free on Google Play, needs no sign-in, works offline, and never adds a watermark. The download is about 6 MB.
+
+## Write it the way you'd say it
+
+Most Reels in India aren't in English or in pure Hindi. They're in the mix people actually speak, which is why every Hindi font in Vits draws Latin and Devanagari as one family. If a word you write looks wrong in any of them, send me a screenshot at iamvevaar@gmail.com with the font name, and I'll look at that exact letter.
+
+[Get Vits on Google Play](https://play.google.com/store/apps/details?id=com.vits.app&referrer=utm_source%3Dvevaar.com%26utm_medium%3Dblog%26utm_campaign%3Dhindi-video-editor-app-hindi-fonts)
