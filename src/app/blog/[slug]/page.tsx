@@ -11,6 +11,7 @@ import { Spotlight } from "@/components/ui/spotlight";
 import { SITE, SOCIALS } from "@/lib/site";
 import { LatestPosts } from "@/components/blog/LatestPosts";
 import { AskMe } from "@/components/blog/AskMe";
+import { ShareButton, ShareRow } from "@/components/blog/SharePost";
 import JoinList from "@/components/sections/JoinList";
 
 type Frontmatter = {
@@ -73,6 +74,7 @@ export default async function BlogPost({
   if (!source) notFound();
 
   const agentSource = getPostAgentSource(slug);
+  const postUrl = `${SITE.url}/blog/${slug}`;
 
   const { content, frontmatter } = await compileMDX<Frontmatter>({
     source,
@@ -144,7 +146,10 @@ export default async function BlogPost({
             <IconArrowLeft size={16} />
             Back to blog
           </Link>
-          {agentSource && <CopyMarkdown source={agentSource} />}
+          <div className="flex items-center gap-2">
+            <ShareButton url={postUrl} title={frontmatter.title} />
+            {agentSource && <CopyMarkdown source={agentSource} />}
+          </div>
         </div>
 
         <header className="mb-12">
@@ -173,6 +178,10 @@ export default async function BlogPost({
         </header>
 
         <div className="text-base sm:text-lg">{content}</div>
+
+        <div className="mt-16 border-t border-white/10 pt-8">
+          <ShareRow url={postUrl} title={frontmatter.title} />
+        </div>
 
         <div className="xl:hidden mt-20 border-t border-white/10 pt-12">
           <LatestPosts currentSlug={slug} count={4} />
