@@ -1,6 +1,8 @@
 ---
 title: "The One-Tap Dance Cam: How Vits Keeps a Dancer in Frame on an Android Phone"
 description: "Vits, a free video editor for Android, adds camera tracking and a one-tap dance cam that zooms in and follows a dancer's head through the whole clip. Here is how it works on the phone, without uploading your video, and why its tracker would rather lose the subject than follow the wrong one."
+seoTitle: "One-Tap Dance Cam: Camera Tracking on Android"
+seoDescription: "Vits, a free Android video editor, has a one-tap dance cam that zooms in and follows a dancer through the clip, right on the phone with no upload."
 date: "2026-11-20"
 readingTime: "8 min read"
 tags: ["Vits", "Camera Tracking", "Dance Video", "Android", "Video Editing"]
@@ -52,7 +54,7 @@ The first problem is deciding who the dancer is. Vits scans four frames across t
 
 The second problem is staying on that head. The general box tracker described below was the obvious choice, but on a face its box slowly wanders as the head turns. For a dance cam that wobble is the whole picture, so the dance cam uses a face detector on every single frame instead.
 
-To keep that fast on a budget phone, it doesn't search the whole frame each time. It cuts out a small square around where the head was last seen, about three face-widths across and 192 pixels on the GPU, and looks only there. If it misses five frames in a row, it goes back to searching the whole frame.
+To keep that fast on a [budget phone](/blog/video-editor-low-ram-phone-android), it doesn't search the whole frame each time. It cuts out a small square around where the head was last seen, about three face-widths across and 192 pixels on the GPU, and looks only there. If it misses five frames in a row, it goes back to searching the whole frame.
 
 The face model ships inside the app and runs on the phone through Google Play services' on-device ML runtime. Your video never leaves the phone.
 
@@ -102,7 +104,7 @@ Export waits for tracking to finish, so a tracked clip can never be exported wit
 3. Play it back. If it couldn't find a face, try a clip where you face the camera at the start.
 4. For a pet, a car or a product, use **Camera tracking** with a box instead.
 
-Set a 9:16 canvas, drop your song on the beat and export in 1080p with no watermark. If you are new to Vits, the [introduction post](/blog/vits-free-video-editor-android) covers the rest of the editor.
+Set a 9:16 canvas, drop your song [on the beat](/blog/edit-video-to-music-beat-android) and export in 1080p with no watermark. If you are new to Vits, the [introduction post](/blog/vits-free-video-editor-android) covers the rest of the editor.
 
 ## Questions about the dance cam
 

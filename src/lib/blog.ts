@@ -61,3 +61,32 @@ export function getAllSlugs(): string[] {
     .filter((f) => f.endsWith(".mdx"))
     .map((f) => f.replace(/\.mdx$/, ""));
 }
+
+export type Faq = { question: string; answer: string };
+
+// Pulls the Q&A out of a post's FAQ section (an "## ...Questions/FAQ..."
+// heading followed by "### question" + answer paragraphs) for FAQPage schema.
+// Answers are flattened to plain text: links keep their words, markup goes.
+export function getPostFaqs(source: string): Faq[] {
+  const body = source.replace(/^---[\s\S]*?---/, "");
+  const start = body.search(/^## .*(FAQ|[Qq]uestions)/m);
+  if (start === -1) return [];
+  const rest = body.slice(start).split("\n").slice(1).join("\n");
+  const end = rest.search(/^## /m);
+  const section = end === -1 ? rest : rest.slice(0, end);
+  return section
+    .split(/^### /m)
+    .slice(1)
+    .map((block) => {
+      const [q, ...lines] = block.split("\n");
+      const answer = lines
+        .join("\n")
+        .replace(/<[^>]+>/g, "")
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/[*_`]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      return { question: q.trim(), answer };
+    })
+    .filter((f) => f.question && f.answer);
+}

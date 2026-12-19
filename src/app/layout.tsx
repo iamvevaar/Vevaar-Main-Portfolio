@@ -168,11 +168,11 @@ const STRUCTURED_DATA = {
 };
 
 // Export viewport separately
+// Pinch-zoom stays on (accessibility). Inputs are 16px on phones in
+// globals.css, so iOS doesn't zoom in when one is focused.
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export default function RootLayout({

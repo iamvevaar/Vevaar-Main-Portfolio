@@ -303,3 +303,13 @@
     animation: none;
   }
 }
+
+/* iOS zooms into any focused field under 16px. With pinch-zoom allowed, keep
+   fields at 16px on phones so tapping one doesn't jump the page. */
+@media (max-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}

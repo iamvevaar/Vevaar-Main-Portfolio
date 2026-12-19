@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { compileMDX } from "next-mdx-remote/rsc";
 import { IconArrowLeft } from "@tabler/icons-react";
-import { getAllSlugs, getPostSource, getPostAgentSource } from "@/lib/blog";
+import { getAllSlugs, getPostSource, getPostAgentSource, getPostFaqs } from "@/lib/blog";
 import { mdxComponents } from "@/components/blog/mdx-components";
 import { CopyMarkdown } from "@/components/blog/CopyMarkdown";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
@@ -17,11 +17,21 @@ import JoinList from "@/components/sections/JoinList";
 type Frontmatter = {
   title: string;
   description: string;
+  // Short versions for search results (about 50 and 155 characters). The long
+  // title stays as the on-page headline and on share cards.
+  seoTitle?: string;
+  seoDescription?: string;
   date: string;
   updated?: string;
   readingTime?: string;
   tags?: string[];
 };
+
+// Only the posts that exist: any other /blog/<x> is a real 404, not a 200 page.
+export const dynamicParams = false;
+
+const fmtDate = (d: string) =>
+  new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
 export async function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
@@ -39,10 +49,14 @@ export async function generateMetadata({
     source,
     options: { parseFrontmatter: true },
   });
+  const description = frontmatter.seoDescription ?? frontmatter.description;
   return {
-    title: frontmatter.title,
-    description: frontmatter.description,
-    alternates: { canonical: `/blog/${slug}` },
+    title: frontmatter.seoTitle ?? frontmatter.title,
+    description,
+    alternates: {
+      canonical: `/blog/${slug}`,
+      types: { "application/rss+xml": "/blog/rss.xml" },
+    },
     authors: [{ name: SITE.personName, url: SITE.url }],
     keywords: frontmatter.tags,
     openGraph: {
@@ -50,15 +64,16 @@ export async function generateMetadata({
       url: `${SITE.url}/blog/${slug}`,
       siteName: SITE.name,
       title: frontmatter.title,
-      description: frontmatter.description,
+      description,
       publishedTime: frontmatter.date,
+      modifiedTime: frontmatter.updated ?? frontmatter.date,
       authors: [SITE.url],
       tags: frontmatter.tags,
     },
     twitter: {
       card: "summary_large_image",
       title: frontmatter.title,
-      description: frontmatter.description,
+      description,
       creator: `@${SITE.xHandle}`,
     },
   };
@@ -112,12 +127,37 @@ export default async function BlogPost({
     }),
   };
 
+  // The post's own FAQ section, as FAQPage for engines that read it.
+  const faqs = getPostFaqs(source);
+  const faqSchema = faqs.length > 0 && {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${postUrl}#faq`,
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE.url}/blog` },
+      { "@type": "ListItem", position: 3, name: frontmatter.title, item: postUrl },
+    ],
+  };
+
+  const schemas = [articleSchema, breadcrumbSchema, faqSchema].filter(Boolean);
+
   return (
     <div className="relative min-h-screen bg-black text-white overflow-x-clip">
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }}
       />
       <ReadingProgress />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-screen overflow-hidden">
@@ -154,7 +194,7 @@ export default async function BlogPost({
 
         <header className="mb-12">
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-neutral-500 mb-5">
-            <time>{frontmatter.date}</time>
+            <time dateTime={frontmatter.date}>{fmtDate(frontmatter.date)}</time>
             {frontmatter.readingTime && <span>·</span>}
             {frontmatter.readingTime && <span>{frontmatter.readingTime}</span>}
             {frontmatter.tags && frontmatter.tags.length > 0 && <span>·</span>}
@@ -174,6 +214,18 @@ export default async function BlogPost({
           </h1>
           <p className="mt-5 text-lg sm:text-xl text-neutral-400 leading-relaxed">
             {frontmatter.description}
+          </p>
+          <p className="mt-6 text-sm text-neutral-500">
+            By{" "}
+            <Link href="/about" rel="author" className="text-neutral-200 hover:text-pink-300 transition-colors">
+              {SITE.personName}
+            </Link>
+            {frontmatter.updated && (
+              <>
+                {" · Updated "}
+                <time dateTime={frontmatter.updated}>{fmtDate(frontmatter.updated)}</time>
+              </>
+            )}
           </p>
         </header>
 

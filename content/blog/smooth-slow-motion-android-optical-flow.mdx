@@ -1,6 +1,8 @@
 ---
 title: "Smooth Slow Motion on Android Without a Slow-Mo Camera: How Vits Invents the Missing Frames"
 description: "Vits, a free video editor for Android, makes smooth slow motion from ordinary 30 fps video using optical flow, computed in GPU shaders on the phone. Here is why slowed video stutters, how optical flow builds the in-between frames, how Vits measures it against real frames, and how to use it with speed curves."
+seoTitle: "Smooth Slow Motion on Android With Optical Flow"
+seoDescription: "Vits makes smooth slow motion from ordinary 30 fps video on your Android phone, building the missing frames with optical flow on the GPU. Free, no watermark."
 date: "2026-12-06"
 readingTime: "8 min read"
 tags: ["Vits", "Slow Motion", "Optical Flow", "Android", "Video Editing"]
@@ -46,7 +48,7 @@ The whole thing is written as GPU shaders, the small programs a phone's graphics
 
 ## Preview and export
 
-Optical flow at full quality is too heavy to run live while a preview plays, especially on a budget phone. An early version tried, and it stuttered. So the preview works differently from the export:
+Optical flow at full quality is too heavy to run live while a preview plays, especially on a [budget phone](/blog/video-editor-low-ram-phone-android). An early version tried, and it stuttered. So the preview works differently from the export:
 
 - **In the preview**, Vits renders the smooth slow motion in the background, at preview size and with a lighter setting, and swaps it in when it's ready. Until then, the clip previews without smoothing, so you can keep editing.
 - **In the export**, it computes the flow again at higher quality, with a finer motion field and more refinement passes. An export can afford to take longer per frame; a preview can't.
@@ -57,7 +59,7 @@ An automated check makes sure the two agree: it renders a slowed clip the way th
 
 1. Select a clip and open **Speed**.
 2. For a steady slow-down, set the speed below 1×. The slider runs from 0.1× to 100×.
-3. For a ramp, open **Curve** and pick a preset: Montage, Hero, Bullet, Jump Cut, Flash In or Flash Out. Or choose **Custom** and draw your own graph, with **+ Beat** points to line the ramp up with the music.
+3. For a ramp, open **Curve** and pick a preset: Montage, Hero, Bullet, Jump Cut, Flash In or Flash Out. Or choose **Custom** and draw your own graph, with **+ Beat** points to line the ramp up with [the beat of the music](/blog/edit-video-to-music-beat-android).
 4. Turn on **Smooth slow-mo** and choose **Optical flow** for the smoothest result, or **Frame blending** if you want it ready faster.
 5. To shape a curve, tap the chosen preset again to open its graph. Drag the points, add **+ Beat** points, and play the clip to check the ramp. The smooth version swaps into the preview once it's rendered.
 
