@@ -9,6 +9,9 @@ import { CopyMarkdown } from "@/components/blog/CopyMarkdown";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { Spotlight } from "@/components/ui/spotlight";
 import { SITE, SOCIALS } from "@/lib/site";
+import { LatestPosts } from "@/components/blog/LatestPosts";
+import { AskMe } from "@/components/blog/AskMe";
+import JoinList from "@/components/sections/JoinList";
 
 type Frontmatter = {
   title: string;
@@ -107,7 +110,7 @@ export default async function BlogPost({
   };
 
   return (
-    <div className="relative min-h-screen bg-black text-white overflow-hidden">
+    <div className="relative min-h-screen bg-black text-white overflow-x-clip">
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
@@ -121,7 +124,17 @@ export default async function BlogPost({
         />
       </div>
 
-      <article className="relative container mx-auto px-4 pt-16 sm:pt-24 pb-32 max-w-3xl">
+      {/* Wide screens: latest posts on the left, a contact card on the right,
+          both sticky beside the article. Narrower screens get the same two
+          things after the article instead. */}
+      <div className="relative mx-auto px-4 pt-16 sm:pt-24 pb-32 xl:grid xl:max-w-[88rem] xl:grid-cols-[minmax(0,1fr)_48rem_minmax(0,1fr)] xl:gap-12">
+        <aside className="hidden xl:block">
+          <div className="sticky top-10 ml-auto max-w-[17rem]">
+            <LatestPosts currentSlug={slug} />
+          </div>
+        </aside>
+
+      <article className="relative mx-auto max-w-3xl xl:max-w-none">
         <div className="flex items-center justify-between gap-4 mb-10">
           <Link
             href="/blog"
@@ -159,7 +172,22 @@ export default async function BlogPost({
         </header>
 
         <div className="text-base sm:text-lg">{content}</div>
+
+        <div className="xl:hidden mt-20 border-t border-white/10 pt-12">
+          <LatestPosts currentSlug={slug} count={4} />
+        </div>
       </article>
+
+        <aside className="hidden xl:block">
+          <div className="sticky top-10 max-w-[19rem]">
+            <AskMe slug={slug} />
+          </div>
+        </aside>
+      </div>
+
+      <div className="xl:hidden border-t border-white/10">
+        <JoinList />
+      </div>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import { PlaceholdersAndVanishInput } from "../ui/placeholders-and-vanish-input";
+import { sendContact } from "@/lib/contact";
 
 export default function JoinList() {
   // State for each input field
@@ -13,9 +14,9 @@ export default function JoinList() {
   const [isLoading, setIsLoading] = useState(false);
 
   // References to the form elements
-  const nameFormRef = useRef<HTMLFormElement>(null);
-  const emailFormRef = useRef<HTMLFormElement>(null);
-  const messageFormRef = useRef<HTMLFormElement>(null);
+  const nameFormRef = useRef<HTMLDivElement>(null);
+  const emailFormRef = useRef<HTMLDivElement>(null);
+  const messageFormRef = useRef<HTMLDivElement>(null);
 
   // Custom type for input refs
   type CustomInputElement = HTMLInputElement & {
@@ -26,10 +27,6 @@ export default function JoinList() {
   const nameInputRef = useRef<CustomInputElement>(null);
   const emailInputRef = useRef<CustomInputElement>(null);
   const messageInputRef = useRef<CustomInputElement>(null);
-
-  // Replace with your Google Apps Script Web App URL
-  const GOOGLE_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycby1g-FlG1YnnTpPQM7NTo0ZPAPew0v1EJ917eY1jWIfn13UOxYwfqxwD01uhOLUnQeDjQ/exec";
 
   // Placeholders for different input fields
   const namePlaceholders = [
@@ -176,19 +173,7 @@ export default function JoinList() {
   // Submit data to Google Sheet
   const submitToGoogleSheet = async () => {
     try {
-      // Build URL with all form data
-      const url = `${GOOGLE_SCRIPT_URL}?name=${encodeURIComponent(
-        nameValue
-      )}&email=${encodeURIComponent(emailValue)}&message=${encodeURIComponent(
-        messageValue
-      )}&timestamp=${encodeURIComponent(new Date().toISOString())}`;
-
-      // Send data to Google Sheet
-      await fetch(url, {
-        method: "GET",
-        mode: "no-cors",
-        cache: "no-cache",
-      });
+      await sendContact(nameValue, emailValue, messageValue);
 
       // Show success message
       setMessage({
@@ -251,7 +236,7 @@ export default function JoinList() {
             Name
           </label>
 
-          <form ref={nameFormRef} onSubmit={preventSubmit}>
+          <div ref={nameFormRef}>
             <PlaceholdersAndVanishInput
               placeholders={namePlaceholders}
               onChange={handleNameChange}
@@ -260,7 +245,7 @@ export default function JoinList() {
               customKeyDown={handleNameKeyDown}
               preventAnimation={true}
             />
-          </form>
+          </div>
         </div>
 
         {/* Email Field */}
@@ -271,7 +256,7 @@ export default function JoinList() {
             Email Address
           </label>
 
-          <form ref={emailFormRef} onSubmit={preventSubmit}>
+          <div ref={emailFormRef}>
             <PlaceholdersAndVanishInput
               placeholders={emailPlaceholders}
               onChange={handleEmailChange}
@@ -280,7 +265,7 @@ export default function JoinList() {
               customKeyDown={handleEmailKeyDown}
               preventAnimation={true}
             />
-          </form>
+          </div>
         </div>
 
         {/* Message Field */}
@@ -290,7 +275,7 @@ export default function JoinList() {
           >
             Message
           </label>
-          <form ref={messageFormRef} onSubmit={preventSubmit}>
+          <div ref={messageFormRef}>
             <PlaceholdersAndVanishInput
               placeholders={messagePlaceholders}
               onChange={handleMessageChange}
@@ -299,7 +284,7 @@ export default function JoinList() {
               customKeyDown={handleMessageKeyDown}
               preventAnimation={true}
             />
-          </form>
+          </div>
         </div>
 
         {/* Submit button */}
