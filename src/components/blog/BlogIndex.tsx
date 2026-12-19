@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { IconAdjustmentsHorizontal, IconCheck, IconSearch } from "@tabler/icons-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { IconAdjustmentsHorizontal, IconCheck, IconChevronDown, IconSearch } from "@tabler/icons-react";
 import type { BlogPostMeta } from "@/lib/blog";
 
 type Topic = { key: string; label: string; match: (p: BlogPostMeta) => boolean };
@@ -75,6 +76,80 @@ function Thumb({ slug, eager = false, className = "" }: { slug: string; eager?: 
           loaded ? "scale-100 opacity-100 blur-0" : "scale-[1.02] opacity-0 blur-md"
         }`}
       />
+    </div>
+  );
+}
+
+// Desktop sort control: a panel that unfolds below the button instead of the
+// browser's native list.
+function SortMenu({ sort, setSort }: { sort: Sort; setSort: (s: Sort) => void }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [open]);
+  const current = SORTS.find((o) => o.key === sort)!;
+  return (
+    <div ref={box} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`Sort posts: ${current.label}`}
+        className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-colors ${
+          open ? "bg-white/[0.09] text-white" : "bg-white/[0.04] text-neutral-300 hover:text-white"
+        }`}
+      >
+        {current.label}
+        <IconChevronDown size={16} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            role="listbox"
+            initial={{ opacity: 0, y: -6, scale: 0.96, filter: "blur(4px)" }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: -6, scale: 0.96, filter: "blur(4px)" }}
+            transition={{ type: "spring", stiffness: 420, damping: 32 }}
+            className="absolute right-0 top-full z-30 mt-2 w-48 origin-top-right rounded-xl bg-neutral-900 p-1.5 text-sm shadow-2xl shadow-black/60 ring-1 ring-white/10"
+          >
+            {SORTS.map((o, i) => (
+              <motion.li
+                key={o.key}
+                initial={{ opacity: 0, x: -4 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.03 * i + 0.04 }}
+              >
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={sort === o.key}
+                  onClick={() => {
+                    setSort(o.key);
+                    setOpen(false);
+                  }}
+                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left transition-colors hover:bg-white/[0.06] ${
+                    sort === o.key ? "text-white" : "text-neutral-400"
+                  }`}
+                >
+                  {o.label}
+                  {sort === o.key && <IconCheck size={14} className="text-pink-400" />}
+                </button>
+              </motion.li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -188,27 +263,24 @@ export function BlogIndex({ posts }: { posts: BlogPostMeta[] }) {
             <button
               key={t.key}
               onClick={() => setTopic(t.key)}
-              className={`rounded-lg px-4 py-2 ${
-                topic === t.key ? "bg-white text-black" : "text-neutral-400 hover:text-white"
+              className={`relative rounded-lg px-4 py-2 transition-colors duration-300 ${
+                topic === t.key ? "text-black" : "text-neutral-400 hover:text-white"
               }`}
             >
-              {t.label}
+              {/* The white pill glides to the chosen topic instead of jumping. */}
+              {topic === t.key && (
+                <motion.span
+                  layoutId="topic-pill"
+                  className="absolute inset-0 rounded-lg bg-white"
+                  transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.8 }}
+                />
+              )}
+              <span className="relative">{t.label}</span>
             </button>
           ))}
         </div>
         <SearchBox q={q} setQ={setQ} />
-        <select
-          value={sort}
-          onChange={(e) => setSort(e.target.value as Sort)}
-          aria-label="Sort posts"
-          className="rounded-xl bg-white/[0.04] px-4 py-3 text-sm text-neutral-300 outline-none"
-        >
-          {SORTS.map((o) => (
-            <option key={o.key} value={o.key}>
-              {o.label}
-            </option>
-          ))}
-        </select>
+        <SortMenu sort={sort} setSort={setSort} />
       </div>
 
       {/* Phones: search plus one Filter button; topic and sort open below it. */}
@@ -231,8 +303,22 @@ export function BlogIndex({ posts }: { posts: BlogPostMeta[] }) {
             )}
           </button>
         </div>
+        <AnimatePresence initial={false}>
         {panel && (
-          <div className="mt-2 grid grid-cols-2 gap-6 rounded-xl bg-white/[0.04] p-4 text-sm">
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ height: { type: "spring", stiffness: 380, damping: 36 }, opacity: { duration: 0.2 } }}
+            className="overflow-hidden"
+          >
+          <motion.div
+            initial={{ y: -8, scale: 0.98 }}
+            animate={{ y: 0, scale: 1 }}
+            exit={{ y: -8, scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+            className="mt-2 grid origin-top grid-cols-2 gap-6 rounded-xl bg-white/[0.04] p-4 text-sm"
+          >
             {[
               { title: "Topic", items: TOPICS, value: topic, set: setTopic },
               { title: "Sort", items: SORTS, value: sort, set: (k: string) => setSort(k as Sort) },
@@ -253,8 +339,10 @@ export function BlogIndex({ posts }: { posts: BlogPostMeta[] }) {
                 ))}
               </div>
             ))}
-          </div>
+          </motion.div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </div>
 
       {!lead && (
