@@ -270,3 +270,36 @@
     #232327;
   border-color: rgba(255, 255, 255, 0.2);
 }
+
+/* Skeleton shimmer: a soft, slow sheen across a dark block. Used by blog
+   thumbnails while they load and by the blog loading screens. */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: rgb(255 255 255 / 0.035);
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgb(255 255 255 / 0.04) 38%,
+    rgb(255 255 255 / 0.09) 50%,
+    rgb(255 255 255 / 0.04) 62%,
+    transparent 80%
+  );
+  animation: shimmer-sweep 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes shimmer-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer::after {
+    animation: none;
+  }
+}

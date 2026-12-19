@@ -54,16 +54,35 @@ function SearchBox({ q, setQ }: { q: string; setQ: (s: string) => void }) {
   );
 }
 
+// Share image with a shimmer behind it until it arrives, then a soft fade in.
+function Thumb({ slug, eager = false, className = "" }: { slug: string; eager?: boolean; className?: string }) {
+  const [loaded, setLoaded] = useState(false);
+  const ref = useRef<HTMLImageElement>(null);
+  // A cached image can finish before React attaches onLoad.
+  useEffect(() => {
+    if (ref.current?.complete && ref.current.naturalWidth) setLoaded(true);
+  }, []);
+  return (
+    <div className={`aspect-[1200/630] w-full ${loaded ? "bg-neutral-900" : "shimmer"} ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        ref={ref}
+        src={thumb(slug)}
+        alt=""
+        loading={eager ? "eager" : "lazy"}
+        onLoad={() => setLoaded(true)}
+        className={`h-full w-full object-cover transition-[opacity,filter,transform] duration-700 ease-out ${
+          loaded ? "scale-100 opacity-100 blur-0" : "scale-[1.02] opacity-0 blur-md"
+        }`}
+      />
+    </div>
+  );
+}
+
 function PostCard({ p, className = "" }: { p: BlogPostMeta; className?: string }) {
   return (
     <Link href={`/blog/${p.slug}`} className={`group block ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={thumb(p.slug)}
-        alt=""
-        loading="lazy"
-        className="aspect-[1200/630] w-full rounded-2xl bg-neutral-900 object-cover transition-transform group-hover:-translate-y-1"
-      />
+      <Thumb slug={p.slug} className="overflow-hidden rounded-2xl transition-transform group-hover:-translate-y-1" />
       <p className="mt-4 font-mono text-xs text-neutral-500">
         {fmt(p.date)} · {p.readingTime}
       </p>
@@ -248,8 +267,7 @@ export function BlogIndex({ posts }: { posts: BlogPostMeta[] }) {
             href={`/blog/${lead.slug}`}
             className="group mt-6 grid overflow-hidden rounded-2xl sm:mt-10 sm:rounded-3xl bg-neutral-950 md:grid-cols-[1.2fr_1fr] md:gap-8"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={thumb(lead.slug)} alt="" className="aspect-[1200/630] w-full object-cover" />
+            <Thumb slug={lead.slug} eager />
             <div className="flex flex-col justify-center p-5 sm:p-6 md:p-8 md:pl-0">
               <span className="font-mono text-xs text-pink-400">Latest · {fmt(lead.date)}</span>
               <h2 className="mt-2 font-outfit text-xl leading-snug text-white group-hover:text-pink-300 sm:text-3xl">{lead.title}</h2>
