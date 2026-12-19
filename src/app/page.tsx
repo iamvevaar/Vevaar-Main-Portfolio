@@ -5,11 +5,14 @@ import JoinList from "@/components/sections/JoinList";
 import { ProjectSection } from "@/components/sections/project-section";
 import { TechStackSection } from "@/components/sections/tech-stack-section";
 import { TimelineSection } from "@/components/sections/timeline-section";
+import { Preloader } from "@/components/ui/preloader";
 
 export default function Home() {
 
   return (
     <main className="relative">
+      {/* The intro animation plays on the home page only. */}
+      <Preloader />
       {/* The hero is a scroll-driven cinematic with no single headline element,
           so the page shipped with no h1 at all — its strongest on-page signal
           was empty. This states the same thing the hero says in sequence, in one

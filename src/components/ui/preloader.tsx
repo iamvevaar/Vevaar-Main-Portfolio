@@ -107,6 +107,8 @@ export function Preloader() {
       cancelAnimationFrame(raf);
       clearInterval(greetTimer);
       window.removeEventListener("load", markLoaded);
+      // Leaving the home page mid-intro must not leave the next page unscrollable.
+      document.body.style.overflow = "";
     };
   }, []);
 
