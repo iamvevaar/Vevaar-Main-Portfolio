@@ -93,6 +93,7 @@ export default async function BlogPost({
     dateModified: frontmatter.updated ?? frontmatter.date,
     keywords: frontmatter.tags,
     inLanguage: "en",
+    image: `${SITE.url}/blog/${slug}/opengraph-image`,
     mainEntityOfPage: `${SITE.url}/blog/${slug}`,
     author: {
       "@type": "Person",
