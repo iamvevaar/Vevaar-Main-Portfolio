@@ -7,6 +7,7 @@ import {
   IconBrandWhatsapp,
   IconBrandYoutube,
 } from "@tabler/icons-react";
+import Link from "next/link";
 import { Mail } from "lucide-react";
 import { TextGenerateEffectWithObserver } from "../ui/text-generate-effect-with-observer";
 import { CLOUDFRONT_URL } from "@/lib/config";
@@ -26,13 +27,20 @@ export function Footer() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-4 pt-8 pb-16 bg-black text-white">
         {/* Video Section */}
         <div className="flex items-center justify-center">
-          <video
-            src={`${CLOUDFRONT_URL}/one.mp4`}
-            loop={true}
-            autoPlay={true}
-            muted
-            className="rounded-full h-64 w-64 object-cover"
-          ></video>
+          <Link
+            href="/"
+            aria-label="Vevaar home"
+            className="rounded-full transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-500"
+          >
+            <video
+              src={`${CLOUDFRONT_URL}/one.mp4`}
+              loop={true}
+              autoPlay={true}
+              muted
+              playsInline
+              className="rounded-full h-64 w-64 object-cover"
+            ></video>
+          </Link>
         </div>
 
         {/* Content Section */}
