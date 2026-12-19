@@ -22,7 +22,7 @@ export default function BlogPage() {
         />
       </div>
 
-      <div className="relative container mx-auto px-4 pt-20 sm:pt-28 pb-32 max-w-6xl">
+      <div className="relative container mx-auto px-4 pt-14 sm:pt-28 pb-24 sm:pb-32 max-w-6xl">
         <p className="text-xs sm:text-sm uppercase tracking-[0.3em] font-mono text-neutral-500 mb-6">
           Build in public
         </p>

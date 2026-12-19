@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { IconSearch } from "@tabler/icons-react";
+import { IconAdjustmentsHorizontal, IconCheck, IconSearch } from "@tabler/icons-react";
 import type { BlogPostMeta } from "@/lib/blog";
 
 type Topic = { key: string; label: string; match: (p: BlogPostMeta) => boolean };
@@ -13,6 +13,11 @@ const TOPICS: Topic[] = [
 ];
 
 type Sort = "new" | "old" | "short";
+const SORTS: { key: Sort; label: string }[] = [
+  { key: "new", label: "Newest" },
+  { key: "old", label: "Oldest" },
+  { key: "short", label: "Quick reads" },
+];
 
 const fmt = (d: string) =>
   new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
@@ -137,6 +142,7 @@ export function BlogIndex({ posts }: { posts: BlogPostMeta[] }) {
   const [q, setQ] = useState("");
   const [topic, setTopic] = useState("all");
   const [sort, setSort] = useState<Sort>("new");
+  const [panel, setPanel] = useState(false);
 
   const list = useMemo(() => {
     const t = TOPICS.find((x) => x.key === topic)!;
@@ -156,13 +162,14 @@ export function BlogIndex({ posts }: { posts: BlogPostMeta[] }) {
 
   return (
     <>
-      <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+      {/* Desktop: topic switch, search and sort in one row. */}
+      <div className="mt-12 hidden items-center gap-4 sm:flex">
         <div className="flex rounded-xl bg-white/[0.04] p-1 text-sm">
           {TOPICS.map((t) => (
             <button
               key={t.key}
               onClick={() => setTopic(t.key)}
-              className={`flex-1 rounded-lg px-4 py-2 sm:flex-none ${
+              className={`rounded-lg px-4 py-2 ${
                 topic === t.key ? "bg-white text-black" : "text-neutral-400 hover:text-white"
               }`}
             >
@@ -170,21 +177,65 @@ export function BlogIndex({ posts }: { posts: BlogPostMeta[] }) {
             </button>
           ))}
         </div>
-        <div className="flex gap-3 sm:contents">
-          <div className="flex-1 sm:contents">
+        <SearchBox q={q} setQ={setQ} />
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value as Sort)}
+          aria-label="Sort posts"
+          className="rounded-xl bg-white/[0.04] px-4 py-3 text-sm text-neutral-300 outline-none"
+        >
+          {SORTS.map((o) => (
+            <option key={o.key} value={o.key}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Phones: search plus one Filter button; topic and sort open below it. */}
+      <div className="mt-8 sm:hidden">
+        <div className="flex gap-2">
+          <div className="flex-1">
             <SearchBox q={q} setQ={setQ} />
           </div>
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value as Sort)}
-            aria-label="Sort posts"
-            className="rounded-xl bg-white/[0.04] px-4 py-3 text-sm text-neutral-300 outline-none"
+          <button
+            onClick={() => setPanel((o) => !o)}
+            aria-expanded={panel}
+            aria-label="Filter and sort"
+            className={`relative flex items-center gap-2 rounded-xl px-4 text-sm ${
+              panel ? "bg-white text-black" : "bg-white/[0.04] text-neutral-300"
+            }`}
           >
-            <option value="new">Newest</option>
-            <option value="old">Oldest</option>
-            <option value="short">Quick reads</option>
-          </select>
+            <IconAdjustmentsHorizontal size={18} />
+            {(topic !== "all" || sort !== "new") && (
+              <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-pink-500" />
+            )}
+          </button>
         </div>
+        {panel && (
+          <div className="mt-2 grid grid-cols-2 gap-6 rounded-xl bg-white/[0.04] p-4 text-sm">
+            {[
+              { title: "Topic", items: TOPICS, value: topic, set: setTopic },
+              { title: "Sort", items: SORTS, value: sort, set: (k: string) => setSort(k as Sort) },
+            ].map((g) => (
+              <div key={g.title}>
+                <p className="mb-2 font-mono text-[11px] uppercase tracking-widest text-neutral-500">{g.title}</p>
+                {g.items.map((o) => (
+                  <button
+                    key={o.key}
+                    onClick={() => g.set(o.key)}
+                    className={`flex w-full items-center justify-between py-1.5 text-left ${
+                      g.value === o.key ? "text-white" : "text-neutral-500"
+                    }`}
+                  >
+                    {o.label}
+                    {g.value === o.key && <IconCheck size={14} className="text-pink-400" />}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {!lead && (
@@ -195,23 +246,23 @@ export function BlogIndex({ posts }: { posts: BlogPostMeta[] }) {
         <>
           <Link
             href={`/blog/${lead.slug}`}
-            className="group mt-10 grid overflow-hidden rounded-3xl bg-neutral-950 md:grid-cols-[1.2fr_1fr] md:gap-8"
+            className="group mt-6 grid overflow-hidden rounded-2xl sm:mt-10 sm:rounded-3xl bg-neutral-950 md:grid-cols-[1.2fr_1fr] md:gap-8"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={thumb(lead.slug)} alt="" className="aspect-[1200/630] w-full object-cover" />
-            <div className="flex flex-col justify-center p-6 md:p-8 md:pl-0">
+            <div className="flex flex-col justify-center p-5 sm:p-6 md:p-8 md:pl-0">
               <span className="font-mono text-xs text-pink-400">Latest · {fmt(lead.date)}</span>
-              <h2 className="mt-3 font-outfit text-2xl text-white group-hover:text-pink-300 sm:text-3xl">{lead.title}</h2>
-              <p className="mt-3 text-neutral-400">{lead.description}</p>
+              <h2 className="mt-2 font-outfit text-xl leading-snug text-white group-hover:text-pink-300 sm:text-3xl">{lead.title}</h2>
+              <p className="mt-2 line-clamp-3 text-sm text-neutral-400 sm:mt-3 sm:line-clamp-none sm:text-base">{lead.description}</p>
             </div>
           </Link>
-          <h2 className="mb-5 mt-12 font-mono text-xs uppercase tracking-widest text-neutral-500 sm:hidden">More posts</h2>
+          <h2 className="mb-4 mt-10 font-mono text-xs uppercase tracking-widest text-neutral-500 sm:hidden">More posts</h2>
           <AutoScrollRow posts={rest} />
         </>
       )}
 
       <div
-        className={`mt-10 gap-x-6 gap-y-10 sm:grid sm:grid-cols-2 lg:grid-cols-3 ${
+        className={`mt-6 gap-x-6 gap-y-10 sm:mt-10 sm:grid sm:grid-cols-2 lg:grid-cols-3 ${
           filtering ? "grid" : "hidden"
         }`}
       >
