@@ -12,6 +12,7 @@ import { SITE, SOCIALS } from "@/lib/site";
 import { LatestPosts } from "@/components/blog/LatestPosts";
 import { AskMe } from "@/components/blog/AskMe";
 import { ShareButton, ShareRow } from "@/components/blog/SharePost";
+import { GetVits } from "@/components/blog/GetVits";
 import JoinList from "@/components/sections/JoinList";
 
 type Frontmatter = {
@@ -151,6 +152,7 @@ export default async function BlogPost({
   };
 
   const schemas = [articleSchema, breadcrumbSchema, faqSchema].filter(Boolean);
+  const isVits = frontmatter.tags?.includes("Vits") ?? false;
 
   return (
     <div className="relative min-h-screen bg-black text-white overflow-x-clip">
@@ -215,7 +217,7 @@ export default async function BlogPost({
           <p className="mt-5 text-lg sm:text-xl text-neutral-400 leading-relaxed">
             {frontmatter.description}
           </p>
-          <p className="mt-6 text-sm text-neutral-500">
+          <p className="mt-6 text-sm text-neutral-400">
             By{" "}
             <Link href="/about" rel="author" className="text-neutral-200 hover:text-pink-300 transition-colors">
               {SITE.personName}
@@ -231,6 +233,12 @@ export default async function BlogPost({
 
         <div className="text-base sm:text-lg">{content}</div>
 
+        {isVits && (
+          <div className="xl:hidden mt-14 max-w-sm">
+            <GetVits slug={slug} placement="end" />
+          </div>
+        )}
+
         <div className="mt-16 border-t border-white/10 pt-8">
           <ShareRow url={postUrl} title={frontmatter.title} />
         </div>
@@ -241,7 +249,8 @@ export default async function BlogPost({
       </article>
 
         <aside className="hidden xl:block">
-          <div className="sticky top-10 max-w-[19rem]">
+          <div className="sticky top-10 max-w-[19rem] space-y-5">
+            {isVits && <GetVits slug={slug} placement="sidebar" />}
             <AskMe slug={slug} />
           </div>
         </aside>

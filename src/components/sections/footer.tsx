@@ -11,6 +11,7 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import { TextGenerateEffectWithObserver } from "../ui/text-generate-effect-with-observer";
 import { CLOUDFRONT_URL } from "@/lib/config";
+import { FooterVideo } from "./FooterVideo";
 
 export function Footer() {
   const about =
@@ -32,14 +33,7 @@ export function Footer() {
             aria-label="Vevaar home"
             className="rounded-full transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-500"
           >
-            <video
-              src={`${CLOUDFRONT_URL}/one.mp4`}
-              loop={true}
-              autoPlay={true}
-              muted
-              playsInline
-              className="rounded-full h-64 w-64 object-cover"
-            ></video>
+            <FooterVideo src={`${CLOUDFRONT_URL}/one.mp4`} />
           </Link>
         </div>
 
@@ -88,35 +82,45 @@ export function Footer() {
               <div className="flex space-x-4">
                 <a
                   href="https://github.com/iamvevaar"
-                  target="blank"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
                   className="text-gray-400 hover:text-white"
                 >
                   <IconBrandGithub size={24} />
                 </a>
                 <a
                   href="https://www.linkedin.com/in/vevaar/"
-                  target="blank"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
                   className="text-gray-400 hover:text-white"
                 >
                   <IconBrandLinkedin size={24} />
                 </a>
                 <a
                   href="https://www.instagram.com/iamvevaar/"
-                  target="blank"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
                   className="text-gray-400 hover:text-white"
                 >
                   <IconBrandInstagram size={24} />
                 </a>
                 <a
                   href="https://x.com/gautammsuthar"
-                  target="blank"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X"
                   className="text-gray-400 hover:text-white"
                 >
                   <IconBrandTwitter size={24} />
                 </a>
                 <a
                   href="https://youtube.com/@iamvevaar"
-                  target="blank"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube"
                   className="text-gray-400 hover:text-white"
                 >
                   <IconBrandYoutube size={24} />

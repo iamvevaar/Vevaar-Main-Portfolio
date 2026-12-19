@@ -242,6 +242,7 @@ export default function JoinList() {
               onChange={handleNameChange}
               onSubmit={preventSubmit}
               inputRef={nameInputRef}
+              ariaLabel="Name"
               customKeyDown={handleNameKeyDown}
               preventAnimation={true}
             />
@@ -262,6 +263,7 @@ export default function JoinList() {
               onChange={handleEmailChange}
               onSubmit={preventSubmit}
               inputRef={emailInputRef}
+              ariaLabel="Email address"
               customKeyDown={handleEmailKeyDown}
               preventAnimation={true}
             />
@@ -281,6 +283,7 @@ export default function JoinList() {
               onChange={handleMessageChange}
               onSubmit={preventSubmit}
               inputRef={messageInputRef}
+              ariaLabel="Message"
               customKeyDown={handleMessageKeyDown}
               preventAnimation={true}
             />

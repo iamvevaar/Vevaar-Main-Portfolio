@@ -10,6 +10,7 @@ export function PlaceholdersAndVanishInput({
   onSubmit,
   customKeyDown,
   inputRef,
+  ariaLabel,
   preventAnimation = false,
 }: {
   placeholders: string[];
@@ -17,6 +18,7 @@ export function PlaceholdersAndVanishInput({
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   customKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   inputRef?: React.RefObject<any>;
+  ariaLabel?: string;
   preventAnimation?: boolean;
 }) {
   const [currentPlaceholder, setCurrentPlaceholder] = useState(0);
@@ -225,6 +227,7 @@ export function PlaceholdersAndVanishInput({
         ref={actualInputRef}
         value={value}
         type="text"
+        aria-label={ariaLabel}
         className={cn(
           "w-full relative text-sm sm:text-base z-50 border-none dark:text-white bg-transparent text-black h-full rounded-full focus:outline-none focus:ring-0 pl-4 sm:pl-10 pr-4",
           animating && "text-transparent dark:text-transparent"

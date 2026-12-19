@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     types: { "application/rss+xml": "/blog/rss.xml" },
   },
   description:
-    "Build-in-public notes on engineering, design, and the in-between.",
+    "Guides to Vits, the free Android video editor made in India: captions, Hindi text, beat sync, green screen, slow motion. Plus engineering notes.",
 };
 
 export default function BlogPage() {

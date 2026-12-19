@@ -60,15 +60,8 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  icons: {
-    icon: [
-      { url: `${CLOUDFRONT_URL}/favicon.ico`, sizes: "any" },
-    ],
-    apple: [
-      { url: `${CLOUDFRONT_URL}/favicon.ico`, sizes: "180x180" },
-    ],
-    shortcut: `${CLOUDFRONT_URL}/favicon.ico`,
-  },
+  // Icons come from src/app/favicon.ico (16/32/48, 4 KB) and
+  // src/app/apple-icon.png. The old CloudFront .ico was 169 KB.
   openGraph: {
     type: "website",
     siteName: SITE.name,

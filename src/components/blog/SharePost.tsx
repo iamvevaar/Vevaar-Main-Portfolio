@@ -150,7 +150,7 @@ export function ShareRow({ url, title }: Props) {
     "flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.06] text-neutral-300 transition-colors hover:bg-white/[0.12] hover:text-white";
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">Share this post</p>
+      <p className="font-mono text-xs uppercase tracking-widest text-neutral-400">Share this post</p>
       <div className="flex gap-2">
         {targets(url, title).map(({ label, icon: Icon, href }) => (
           <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${label}`} className={btn}>

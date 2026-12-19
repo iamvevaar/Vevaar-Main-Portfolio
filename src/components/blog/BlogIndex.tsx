@@ -362,7 +362,7 @@ export function BlogIndex({ posts }: { posts: BlogPostMeta[] }) {
               <p className="mt-2 line-clamp-3 text-sm text-neutral-400 sm:mt-3 sm:line-clamp-none sm:text-base">{lead.description}</p>
             </div>
           </Link>
-          <h2 className="mb-4 mt-10 font-mono text-xs uppercase tracking-widest text-neutral-500 sm:hidden">More posts</h2>
+          <h2 className="mb-4 mt-10 font-mono text-xs uppercase tracking-widest text-neutral-400 sm:hidden">More posts</h2>
           <AutoScrollRow posts={rest} />
         </>
       )}
