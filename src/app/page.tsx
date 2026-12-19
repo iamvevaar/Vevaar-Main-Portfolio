@@ -10,7 +10,7 @@ import { Preloader } from "@/components/ui/preloader";
 export default function Home() {
 
   return (
-    <main className="relative">
+    <div className="relative">
       {/* The intro animation plays on the home page only. */}
       <Preloader />
       {/* The hero is a scroll-driven cinematic with no single headline element,
@@ -30,6 +30,6 @@ export default function Home() {
       <div className="fixed bottom-10 left-0 right-0 flex justify-center z-10">
         <Dock />
       </div>
-    </main>
+    </div>
   );
 }

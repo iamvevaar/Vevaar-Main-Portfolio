@@ -24,7 +24,7 @@ export function LatestPosts({ currentSlug, count = 5 }: { currentSlug: string; c
               <span className="block text-sm leading-snug text-neutral-300 group-hover:text-white line-clamp-3">
                 {p.title}
               </span>
-              <span className="mt-1.5 block text-[11px] font-mono text-neutral-500">
+              <span className="mt-1.5 block text-[11px] font-mono text-neutral-400">
                 {p.date}
                 {p.readingTime && ` · ${p.readingTime}`}
               </span>

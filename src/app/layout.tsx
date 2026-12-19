@@ -184,7 +184,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
         />
         <SmoothScroll />
-        {children}
+        {/* One main landmark for every page, so screen readers can jump to it. */}
+        <main id="main">{children}</main>
         <Analytics />
         <SpeedInsights />
         <GoogleAnalytics />
