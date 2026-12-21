@@ -1,0 +1,104 @@
+---
+title: "How to Make a Velocity Edit on Android: Speed Ramps, 6 Curve Presets and Your Own Graph"
+description: "Make a velocity edit (speed ramp) on Android with Vits, a free video editor: pick one of 6 speed curves (Montage, Hero, Bullet, Jump Cut, Flash In, Flash Out) or draw your own from 0.1x to 10x, place points on the beat, and keep slow parts smooth with optical flow. Offline, no watermark."
+seoTitle: "How to Make a Velocity Edit on Android"
+seoDescription: "Make a velocity edit on Android with Vits: 6 speed curve presets or your own graph, points on the beat, smooth slow parts. Free, offline, no watermark."
+date: "2026-12-21"
+readingTime: "6 min read"
+tags: ["Vits", "Velocity Edit", "Speed Ramp", "Android", "Video Editing"]
+---
+
+**To make a velocity edit on Android, open Vits, select a clip, tap Speed, open the Curve tab and pick a preset such as Montage or Hero.** The clip speeds up and slows down along a smooth curve. Tap the preset again to shape its graph, add a point on each beat of the song with **+ Beat**, and turn on smooth slow-mo so the slow parts don't stutter. Vits is a free video editor for Android. It works offline and never adds a watermark.
+
+A velocity edit is the Reels style where a clip rushes, then drops into slow motion right on the beat, then rushes again. Done well, the motion feels like it's being pulled by the music. Done badly, it's just a video that keeps changing speed. The difference is almost always where the slow part lands, and that's what this guide is about.
+
+## What is a velocity edit?
+
+A velocity edit, also called a speed ramp, is a video where the playback speed changes smoothly inside a clip instead of jumping from one speed to another. Typically the clip runs fast between beats and slows down sharply on a beat or a key moment, such as a jump, a hair flip or a turn. The changes follow a curve, so the speed eases in and out rather than snapping.
+
+In [Vits](https://vits.vevaar.com), every clip can have its own speed curve, from 0.1× to 10×.
+
+## The 6 speed curve presets in Vits
+
+Each preset is a ready-made shape. Pick one and the clip plays through it at once, so you see the result straight away. In the graphs below, up is faster (10× at the top, 0.1× at the bottom, the dashed line is normal speed), and the green dot moves the way the clip plays: it rushes on the fast parts and crawls on the slow ones.
+
+<DataTable wide>
+<table>
+<thead><tr><th>Preset</th><th>Shape</th><th>What the speed does</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Montage</td><td><SpeedCurve preset="montage" label="Montage speed curve" /></td><td>Normal, a burst up to 5×, a drop to 0.3×, then back to normal</td><td>A quick dash into a slow moment in the middle of a clip</td></tr>
+<tr><td>Hero</td><td><SpeedCurve preset="hero" label="Hero speed curve" /></td><td>Up to 5×, down to 0.25× in the middle, up to 5× again, then normal</td><td>One big slow moment, like a jump or a turn, with energy on both sides</td></tr>
+<tr><td>Bullet</td><td><SpeedCurve preset="bullet" label="Bullet speed curve" /></td><td>5× at the start, 0.2× through the middle, 5× at the end</td><td>The classic freeze-almost-still look for a single action</td></tr>
+<tr><td>Jump Cut</td><td><SpeedCurve preset="jumpcut" label="Jump Cut speed curve" /></td><td>Normal, a spike up to 8× in the middle, then normal</td><td>Skipping a boring stretch without a visible cut</td></tr>
+<tr><td>Flash In</td><td><SpeedCurve preset="flashin" label="Flash In speed curve" /></td><td>Starts at 5× and eases down to normal</td><td>Opening a clip with a rush</td></tr>
+<tr><td>Flash Out</td><td><SpeedCurve preset="flashout" label="Flash Out speed curve" /></td><td>Normal, then speeds up to 5× at the end</td><td>Leaving a clip with a rush into the next one</td></tr>
+</tbody>
+</table>
+</DataTable>
+
+Between points, the speed eases smoothly instead of jumping. Under the graph, Vits shows how the clip's length changes, for example "Duration: 4.0s → 2.6s", so you know how much of the song it will cover.
+
+## How to make a velocity edit in Vits, step by step
+
+1. **Start a project.** Tap **New project** on the Home screen and pick your clips. Short clips with one clear action each work best.
+2. **Set the canvas to 9:16** for Reels and Shorts.
+3. **Add the song first.** Import it and pick which part plays. Then turn on **Auto beats**: Vits finds the beats on the phone and shows them as dots on the timeline ([how beat detection works](/blog/edit-video-to-music-beat-android)).
+4. **Mute the clips' own sound.** Speed changes make the original audio sound strange, and the song carries the edit anyway.
+5. **Open Speed on a clip.** Select the clip, tap **Speed**, and switch from **Normal** to **Curve**.
+6. **Pick a preset.** Try Hero or Montage first. The clip plays through the curve as soon as you tap it.
+7. **Shape the graph.** Tap the chosen preset again to open its graph. Drag points up for faster, down for slower. Shaping the graph plays the clip through it, so you see each change.
+8. **Put the slow part on the beat.** Play the clip, stop where a beat dot sits under the playhead, and tap **+ Beat**. Vits adds a point right at the playhead. Drag it down so the slow moment lands on that beat. **Delete** removes a point, and **Reset** starts the shape over.
+9. **Turn on smooth slow-mo.** Below the presets, choose **Frame blending** or **Optical flow**. It creates in-between frames wherever the speed is below 1×, so the slow parts stay smooth instead of stuttering ([how optical flow slow motion works](/blog/smooth-slow-motion-android-optical-flow)).
+10. **Repeat for each clip,** then export at 1080p. Vits adds no watermark.
+
+If you want a curve nobody else has, pick **Custom**. It opens a flat graph at 1× with points you can drag anywhere between 0.1× and 10×.
+
+## How do you make the speed ramp hit the beat?
+
+Make the slowest point of the curve sit on the beat. The eye notices the moment the motion almost stops, so that moment should match the hit in the music.
+
+- Turn on **Auto beats** before you start, so every beat shows as a dot on the timeline.
+- Use **+ Beat** with the playhead parked on a beat dot. The new point lands exactly there.
+- If the clip ends up too long or too short for the music, check the duration line under the graph and pull the fast parts up or down until the clip covers the right number of beats.
+- Add a **beat effect**, such as **Beat bounce**, that pulses on the beats. Vits finds the beats once and the effect follows them.
+
+## Tips for velocity edits that feel smooth
+
+- **Shoot the action with room on both sides.** A ramp needs a fast stretch before and after the slow moment. A clip that's only the action has nothing to rush through.
+- **Keep the slowest point short.** A long stretch at 0.2× drags. A brief dip on the beat feels sharp.
+- **Use smooth slow-mo on anything below 0.5×.** Phone footage at 30 fps has too few frames for deep slow motion without it.
+- **Shoot at 60 fps if your camera can.** Slow parts look even better with more real frames to start from.
+- **Ramp between clips too.** The **Speed ramp** transition carries the rush from one clip into the next.
+- **Add glow on bright shots.** Glow makes the slow moments bloom. My beach Reel used it ([Reels offline guide](/blog/edit-reels-offline-android)).
+
+## Questions about velocity edits on Android
+
+### Which app makes velocity edits on Android?
+
+Vits, a free Android video editor, has speed curves for velocity edits: 6 presets (Montage, Hero, Bullet, Jump Cut, Flash In, Flash Out) and a Custom graph from 0.1× to 10×. It works offline and adds no watermark.
+
+### What is the difference between a velocity edit and slow motion?
+
+Slow motion plays a whole clip at one slower speed. A velocity edit changes the speed smoothly inside the clip, usually fast between beats and slow on a beat, so the motion follows the music.
+
+### How do I sync a speed ramp to the beat?
+
+In Vits, turn on Auto beats so the song's beats show as dots, park the playhead on a beat, open the clip's speed graph and tap + Beat. A point is added at the playhead. Drag it down so the slow moment lands on that beat.
+
+### Why does the slow part of my velocity edit look choppy?
+
+A 30 fps clip doesn't have enough frames for deep slow motion. In Vits, turn on smooth slow-mo with optical flow, which creates in-between frames wherever the speed is below 1×.
+
+### Can I draw my own speed curve?
+
+Yes. Pick Custom in the Curve tab and drag the points anywhere from 0.1× to 10×. You can also tap any preset twice to reshape it, add points with + Beat, and delete or reset them.
+
+### Is it free, with no watermark?
+
+Yes. Speed curves, smooth slow-mo and beat detection are all in the free app, and exports never carry a watermark. The download is about 6 MB.
+
+## The beat decides
+
+A velocity edit works when the slowest moment lands on the beat. The presets get you close in one tap, and + Beat puts the point where it belongs. If you make one with Vits, send it to me at iamvevaar@gmail.com. I'd like to see which preset people use most.
+
+[Get Vits on Google Play](https://play.google.com/store/apps/details?id=com.vits.app&referrer=utm_source%3Dvevaar.com%26utm_medium%3Dblog%26utm_campaign%3Dvelocity-edit-speed-ramp-android)
