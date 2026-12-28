@@ -32,7 +32,7 @@ Also known as: Vevaar, iamvevaar, वेवार.
 ## Products
 
 - [Vits](https://vits.vevaar.com/) (on Google Play as "VITS Mobile Video Editor"): A free video editor for Android, made in
-  India. 111 transitions, 126 effects, 120 sound effects, keyframes, green screen,
+  India. 111 transitions, 128 effects, 120 sound effects, keyframes, green screen,
   camera tracking, a one-tap dance cam, beat detection, brand kits and
   letter-by-letter text in 7 Indian languages (plus Spanish). Works offline, no
   sign-in, no watermark, about 6 MB. On [Google Play](https://play.google.com/store/apps/details?id=com.vits.app).
