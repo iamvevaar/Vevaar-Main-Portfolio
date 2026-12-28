@@ -21,13 +21,13 @@ This post is the one I wish I'd read before trying editors on a budget phone. It
 <table>
 <thead><tr><th>#</th><th>Check</th><th>How to test it</th><th>Vits</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>Download size</td><td>Read the size on the Play listing</td><td>About 6 MB</td></tr>
+<tr><td>1</td><td>Download size</td><td>Read the size on the Play listing</td><td>About {{vits.downloadMb}} MB</td></tr>
 <tr><td>2</td><td>Runs on 3-4 GB RAM</td><td>Preview a clip with a transition and text</td><td>Measures the phone and adapts</td></tr>
 <tr><td>3</td><td>No watermark</td><td>Export a 10-second clip</td><td>No watermark at any setting</td></tr>
 <tr><td>4</td><td>No sign-in</td><td>Open it fresh and try to edit</td><td>No account, no sign-in</td></tr>
 <tr><td>5</td><td>Works offline</td><td>Edit and export in airplane mode</td><td>Fully offline, nothing uploaded</td></tr>
 <tr><td>6</td><td>Nothing locked</td><td>Look for crowns or lock icons</td><td>Every tool is free</td></tr>
-<tr><td>7</td><td>Your language looks right</td><td>Animate क्षत्रिय letter by letter</td><td>9 app languages, conjuncts stay whole</td></tr>
+<tr><td>7</td><td>Your language looks right</td><td>Animate क्षत्रिय letter by letter</td><td>{{vits.languages}} app languages, conjuncts stay whole</td></tr>
 <tr><td>8</td><td>Export options</td><td>Open the export screen</td><td>720p to 4K, HEVC, WhatsApp Status size</td></tr>
 </tbody>
 </table>
@@ -39,7 +39,7 @@ On a phone with 32 or 64 GB that's already full of photos and WhatsApp media, ev
 
 **How to check:** the Google Play listing shows the download size. The app takes a little more space once installed and opened, so leave some margin.
 
-**Vits:** about 6 MB to download. The [6 MB post](/blog/lightweight-video-editor-android-6-mb) explains where the size goes and what was left out to get there.
+**Vits:** about {{vits.downloadMb}} MB to download. The [{{vits.downloadMb}} MB post](/blog/lightweight-video-editor-android-6-mb) explains where the size goes and what was left out to get there.
 
 ## 2. Does it run smoothly on 3 or 4 GB of RAM?
 
@@ -79,7 +79,7 @@ A big effects count means little if the ones that look good have a crown or lock
 
 **How to check:** open the transitions and text animation panels and look for lock icons, crowns or "Pro" badges before you plan an edit around them.
 
-**Vits:** every transition, effect, sound effect and text animation is free, including the premium-looking ones: 111 transitions, 128 video effects, 120 sound effects and 72 text animations.
+**Vits:** every transition, effect, sound effect and text animation is free, including the premium-looking ones: {{vits.transitions}} transitions, {{vits.effects}} video effects, {{vits.soundEffects}} sound effects and {{vits.textAnimations}} text animations.
 
 ## 7. Does your language look right?
 
@@ -87,7 +87,7 @@ If you write in Hindi or another Indian language, test it. Many editors accept D
 
 **How to check:** type a word with conjuncts, such as क्षत्रिय, and apply a letter-by-letter animation. Watch whether क्ष arrives as one letter or falls apart.
 
-**Vits:** the app runs in nine languages, seven of them Indian (हिन्दी, বাংলা, मराठी, తెలుగు, தமிழ், ગુજરાતી, ಕನ್ನಡ), plus English and Spanish. It bundles 9 fonts that draw Devanagari, has [900+ more to download](/blog/add-custom-fonts-video-android), and letter-by-letter animation keeps conjuncts whole. See the [Hindi fonts guide](/blog/hindi-video-editor-app-hindi-fonts).
+**Vits:** the app runs in {{vits.languages:word}} languages, {{vits.indianLanguages:word}} of them Indian (हिन्दी, বাংলা, मराठी, తెలుగు, தமிழ், ગુજરાતી, ಕನ್ನಡ), plus English and Spanish. It bundles {{vits.builtInHindiFonts}} fonts that draw Devanagari, has [{{vits.downloadFonts:round}} more to download](/blog/add-custom-fonts-video-android), and letter-by-letter animation keeps conjuncts whole. See the [Hindi fonts guide](/blog/hindi-video-editor-app-hindi-fonts).
 
 ## 8. What can it export?
 
@@ -106,7 +106,7 @@ You want the size that fits where the video is going. A 4K export is wasted on W
 
 ### Which video editor is good for a 3 GB RAM phone?
 
-Look for one that adapts to the phone instead of assuming a flagship. Vits, a free Android video editor made in India, measures the phone on first launch, lightens the preview while playing on low-end phones, and always exports at full quality. The download is about 6 MB.
+Look for one that adapts to the phone instead of assuming a flagship. Vits, a free Android video editor made in India, measures the phone on first launch, lightens the preview while playing on low-end phones, and always exports at full quality. The download is about {{vits.downloadMb}} MB.
 
 ### How can I tell if a video editor adds a watermark?
 
@@ -118,7 +118,7 @@ Yes. Vits is free on Google Play, needs no account, works offline and never adds
 
 ### What download size is reasonable for a video editing app?
 
-It depends on your storage, but on a nearly full budget phone, smaller is easier to keep. Vits is about 6 MB to download.
+It depends on your storage, but on a nearly full budget phone, smaller is easier to keep. Vits is about {{vits.downloadMb}} MB to download.
 
 ### How do I check if an editor works offline?
 

@@ -1,5 +1,6 @@
 import { getAllPosts } from "@/lib/blog";
 import { SITE } from "@/lib/site";
+import { fillStats } from "@/lib/vits-stats";
 
 // llms.txt for AI tools. The intro, products and contact are hand-written;
 // the Writing list is built from the posts, so a new post lands here on the
@@ -32,10 +33,10 @@ Also known as: Vevaar, iamvevaar, वेवार.
 ## Products
 
 - [Vits](https://vits.vevaar.com/) (on Google Play as "VITS Mobile Video Editor"): A free video editor for Android, made in
-  India. 111 transitions, 128 effects, 120 sound effects, keyframes, green screen,
+  India. {{vits.transitions}} transitions, {{vits.effects}} effects, {{vits.soundEffects}} sound effects, keyframes, green screen,
   camera tracking, a one-tap dance cam, beat detection, brand kits and
-  letter-by-letter text in 7 Indian languages (plus Spanish). Works offline, no
-  sign-in, no watermark, about 6 MB. On [Google Play](https://play.google.com/store/apps/details?id=com.vits.app).
+  letter-by-letter text in {{vits.indianLanguages}} Indian languages (plus Spanish). Works offline, no
+  sign-in, no watermark, about {{vits.downloadMb}} MB. On [Google Play](https://play.google.com/store/apps/details?id=com.vits.app).
 - [FFmcpeg](https://ffmcpeg.vevaar.com/): A GUI-based MCP for FFmpeg. All of
   FFmpeg's power for video work, without writing a single command. Source at
   [github.com/iamvevaar/FFmcpeg](https://github.com/iamvevaar/FFmcpeg), and a
@@ -72,7 +73,7 @@ plain-markdown companion for agents and LLMs.
 ${posts}
 
 `;
-  return new Response(HEAD + writing + TAIL, {
+  return new Response(fillStats(HEAD) + writing + TAIL, {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }

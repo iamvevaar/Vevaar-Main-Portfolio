@@ -1,5 +1,6 @@
 import { getAllPosts, hasAgentSource } from "@/lib/blog";
 import { SITE, SOCIALS } from "@/lib/site";
+import { fillStats } from "@/lib/vits-stats";
 
 // Agentic Resource Discovery (ARD) catalog.
 //   spec:   https://github.com/ards-project/ard-spec
@@ -82,7 +83,7 @@ export async function GET() {
         type: "text/html",
         url: "https://vits.vevaar.com/",
         description:
-          "Vits is a free video editor for Android, made in India: 111 transitions, 123 effects, 120 sound effects, keyframes, green screen, camera tracking, a one-tap dance cam, beat detection, brand kits and letter-by-letter text in 8 Indian languages plus Spanish. Works offline, no sign-in, no watermark, about 6 MB. A mobile app, not an agent-invocable endpoint.",
+          fillStats("Vits is a free video editor for Android, made in India: {{vits.transitions}} transitions, {{vits.effects}} effects, {{vits.soundEffects}} sound effects, keyframes, green screen, camera tracking, a one-tap dance cam, beat detection, brand kits and letter-by-letter text in {{vits.indianLanguages}} Indian languages plus Spanish. Works offline, no sign-in, no watermark, about {{vits.downloadMb}} MB. A mobile app, not an agent-invocable endpoint."),
         tags: ["android", "video-editor", "mobile-app", "made-in-india", "product"],
         representativeQueries: [
           "Vits video editor",

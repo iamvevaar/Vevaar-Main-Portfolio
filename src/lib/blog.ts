@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { fillStats } from "./vits-stats";
 
 export type BlogPostMeta = {
   slug: string;
@@ -15,12 +16,16 @@ export type BlogPostMeta = {
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 
+// Every read goes through here, so {{vits.*}} numbers are filled in for the page,
+// its metadata and schema, the feeds and the copied Markdown alike.
+const readPost = (file: string) => fillStats(fs.readFileSync(file, "utf-8"));
+
 export function getAllPosts(): BlogPostMeta[] {
   if (!fs.existsSync(BLOG_DIR)) return [];
   const files = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith(".mdx"));
   return files
     .map((file) => {
-      const raw = fs.readFileSync(path.join(BLOG_DIR, file), "utf-8");
+      const raw = readPost(path.join(BLOG_DIR, file));
       const { data } = matter(raw);
       return {
         slug: file.replace(/\.mdx$/, ""),
@@ -39,13 +44,13 @@ export function getAllPosts(): BlogPostMeta[] {
 export function getPostSource(slug: string): string | null {
   const file = path.join(BLOG_DIR, `${slug}.mdx`);
   if (!fs.existsSync(file)) return null;
-  return fs.readFileSync(file, "utf-8");
+  return readPost(file);
 }
 
 export function getPostAgentSource(slug: string): string | null {
   const file = path.join(BLOG_DIR, `${slug}.agent.md`);
   if (!fs.existsSync(file)) return null;
-  return fs.readFileSync(file, "utf-8");
+  return readPost(file);
 }
 
 // Not every post ships an agent companion, so callers that advertise them

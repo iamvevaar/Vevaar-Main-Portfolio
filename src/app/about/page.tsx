@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Spotlight } from "@/components/ui/spotlight";
 import { SITE, SOCIALS, JOB_TITLES, KNOWS_ABOUT } from "@/lib/site";
 import { CLOUDFRONT_URL } from "@/lib/config";
+import { fillStats } from "@/lib/vits-stats";
 
 // This page exists to be quoted. The homepage is a scroll-driven cinematic that
 // reads beautifully and extracts badly: its text is split across animated beats
@@ -26,7 +27,7 @@ const PRODUCTS = [
   {
     name: "Vits",
     href: "https://vits.vevaar.com/",
-    what: "A free video editor for Android, made in India. 111 transitions, 123 effects, keyframes, green screen, camera tracking and text in 8 Indian languages. Offline, no sign-in, no watermark, about 6 MB.",
+    what: fillStats("A free video editor for Android, made in India. {{vits.transitions}} transitions, {{vits.effects}} effects, keyframes, green screen, camera tracking and text in {{vits.indianLanguages}} Indian languages. Offline, no sign-in, no watermark, about {{vits.downloadMb}} MB."),
     extra: { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.vits.app" },
   },
   {
