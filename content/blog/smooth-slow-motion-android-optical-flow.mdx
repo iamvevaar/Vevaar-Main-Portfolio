@@ -4,6 +4,7 @@ description: "Vits, a free video editor for Android, makes smooth slow motion fr
 seoTitle: "Smooth Slow Motion on Android With Optical Flow"
 seoDescription: "Vits makes smooth slow motion from ordinary 30 fps video on your Android phone, building the missing frames with optical flow on the GPU. Free, no watermark."
 date: "2026-12-06"
+updated: "2026-12-28"
 readingTime: "8 min read"
 tags: ["Vits", "Slow Motion", "Optical Flow", "Android", "Video Editing"]
 ---
@@ -44,7 +45,9 @@ The whole thing is written as GPU shaders, the small programs a phone's graphics
 
 **Paying once.** The motion between a pair of real frames is worked out once and kept. At quarter speed, three new frames come from one estimate, so slowing a clip down further doesn't multiply the cost.
 
-**Not inventing across a cut.** If too many pixels in a pair have no match in the other frame, that pair is treated as a scene cut and no in-between frames are invented there. Morphing one shot into another would look far worse than a plain cut.
+**Not inventing across a cut.** If too many pixels in a pair have no match in the other frame, that pair is treated as a scene cut and no in-between frames are invented there. Morphing one shot into another would look far worse than a plain cut. A camera flash or a burst of light is not a cut, and Vits tells them apart, so the slow motion carries on through it.
+
+**Smoke, sparks and water.** These change without really moving, which can fool a motion estimate. Vits checks how far each pixel's motion can be trusted: the way there and the way back have to agree, and the patch around it has to match. Where the motion can't be trusted, it's filled in from the surroundings that can. In our test clip of ducks on water, slowed to a quarter, the invented frames went from 28.9 to 31.8 dB against real ones.
 
 ## Preview and export
 

@@ -19,6 +19,7 @@ import { DataTable } from "./infographics/DataTable";
 import { SpeedCurve } from "./infographics/SpeedCurve";
 import { PhoneShot } from "./infographics/PhoneShot";
 import { PhoneShots } from "./infographics/PhoneShots";
+import { WideShot } from "./infographics/WideShot";
 import { CodeBlock } from "./CodeBlock";
 
 export const mdxComponents = {
@@ -105,4 +106,5 @@ export const mdxComponents = {
   SpeedCurve,
   PhoneShot,
   PhoneShots,
+  WideShot,
 };

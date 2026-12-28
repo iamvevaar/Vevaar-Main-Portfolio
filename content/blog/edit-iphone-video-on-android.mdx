@@ -1,0 +1,112 @@
+---
+title: "How to Edit iPhone Videos on Android: HDR Brightness, Dolby Vision and Smooth 4K"
+description: "Edit videos recorded on an iPhone on an Android phone with Vits, a free video editor. How to send the clip without losing quality, why iPhone HDR videos can turn out too bright, how Vits keeps their brightness, plays Dolby Vision without a Dolby decoder, and previews 4K 60 fps from a lighter copy."
+seoTitle: "How to Edit iPhone Videos on Android (HDR, Dolby Vision)"
+seoDescription: "Edit iPhone videos on Android with Vits: HDR clips keep their brightness, Dolby Vision plays without a Dolby decoder, and 4K previews from a lighter copy. Free."
+date: "2026-12-28"
+readingTime: "6 min read"
+tags: ["Vits", "iPhone Video", "HDR", "Dolby Vision", "Android"]
+---
+
+**To edit an iPhone video on Android, send the original file through Google Drive or a cable, open Vits, tap New project and pick the clip.** Vits reads the HDR and Dolby Vision video that iPhones record, keeps its brightness right, and previews heavy 4K clips from a lighter copy so they play smoothly. The export is an ordinary video with normal brightness that looks right on any screen. Vits is a free video editor for Android that works offline and adds no watermark.
+
+It's a common mix-up: one friend films on an iPhone, another edits on an Android phone, and the clip comes out glaringly bright, stutters, or won't open. The footage is fine. It's just recorded in a way that asks more of an editor.
+
+## Why are iPhone videos hard to edit on Android?
+
+<DataTable>
+<table>
+<thead><tr><th>What the iPhone records</th><th>What can go wrong</th><th>What Vits does</th></tr></thead>
+<tbody>
+<tr><td>HDR video (HLG, 10-bit)</td><td>Bright areas turn white and lose detail</td><td>Converts it by HLG's own rule for normal screens</td></tr>
+<tr><td>Dolby Vision</td><td>The clip won't play on a phone with no Dolby decoder</td><td>Plays the ordinary HEVC video stored inside it</td></tr>
+<tr><td>4K at 60 frames a second</td><td>The preview stutters while you edit</td><td>Previews from a lighter copy and exports from the original</td></tr>
+</tbody>
+</table>
+</DataTable>
+
+## Why does my iPhone video look too bright on Android?
+
+Because of how HDR is converted. An iPhone's HDR video holds brighter light than a normal video can, so an editor has to bring it down to fit. iPhones use a kind of HDR called **HLG**, which has its own rule for this. Treat it like the other common kind, where every value means a fixed brightness, and ordinary bright things such as a sunlit floor get pushed to white.
+
+Here is one iPhone clip converted both ways:
+
+<WideShot src="/blog/edit-iphone-video-on-android/01-hdr-brightness.webp" alt="The same iPhone HDR frame of dogs on red and grey paving converted two ways: on the left the paving is washed out to near white, on the right in Vits the red and grey tiles keep their colour and texture" left="HLG converted with the wrong rule" right="The same clip in Vits" caption="Same iPhone clip, same moment. Look at the texture in the tiles." />
+
+We measured the first frame of that clip, counting how much of the picture had turned almost pure white:
+
+<DataTable>
+<table>
+<thead><tr><th>Conversion</th><th>Picture almost pure white</th></tr></thead>
+<tbody>
+<tr><td>HLG with the wrong rule</td><td>27.7%</td></tr>
+<tr><td>Vits</td><td>0.2%</td></tr>
+<tr><td>Apple's own converter on a Mac</td><td>0.6%</td></tr>
+</tbody>
+</table>
+</DataTable>
+
+Average brightness matched Apple's converter too: 0.47 for both, on a scale from 0 to 1. That was the goal, since Apple's version is the closest thing to how the video was meant to look.
+
+## How to edit an iPhone video on Android, step by step
+
+1. **Send the original file.** Google Drive, a USB cable or a file-sharing app keeps it as it was. A normal WhatsApp video is squeezed, so if you use WhatsApp, send it as a **Document**.
+2. **Open Vits and tap New project,** then pick the clip.
+3. **Give it a moment.** For a heavy clip you may see **Preparing smooth preview** while Vits makes a lighter copy in the background. You can start editing straight away.
+4. **Edit as usual.** Cuts, text, music, [colour grading](/blog/glow-color-grading-video-android) and [stabilisation](/blog/stabilize-shaky-video-android) all work on it.
+5. **Tap Export.** Vits goes back to the original file for the export, so the lighter copy never lowers your quality.
+
+You can mix iPhone and Android clips in one project. They share the timeline like any others.
+
+## Does Dolby Vision work on an Android phone without Dolby?
+
+In Vits, yes, for the kind iPhones record. A phone with a Dolby Vision decoder uses it. On a phone without one, Vits plays the ordinary HEVC video that sits inside the same file. That includes profile 8.4, the one iPhones use.
+
+Your phone still needs to be able to decode 10-bit HEVC, which most recent phones can.
+
+## Should I change the iPhone's camera settings?
+
+You don't need to for Vits. If the video is also going to other people or older devices, two settings on the iPhone make its files simpler:
+
+- **Settings > Camera > Record Video > HDR Video.** Turn it off to record normal video.
+- **Settings > Camera > Formats > Most Compatible.** Records H.264 instead of HEVC, with bigger files.
+
+For editing on a budget phone, 1080p at 30 frames a second is lighter to work with than 4K at 60. [How Vits adapts to 3 GB and 4 GB phones](/blog/video-editor-low-ram-phone-android) explains what happens behind the scenes.
+
+## Tips for mixing iPhone and Android footage
+
+- **Match the frame rate.** Pick 30 or 60 for the export and film everything that way if you can.
+- **Match the colour last.** Put one adjustment layer over all the clips so they share a grade.
+- **Keep the originals** until the video is posted. The project uses them for the export.
+
+## Questions about editing iPhone videos on Android
+
+### Which Android video editor supports iPhone HDR videos?
+
+Vits does. It converts iPhone HDR (HLG, 10-bit) by HLG's own rule, so bright areas keep their detail instead of turning white. It's free, works offline and adds no watermark.
+
+### Why is my iPhone video overexposed after editing on Android?
+
+The editor probably converted the HDR with the wrong brightness rule. The original file isn't damaged. Open it in an editor that handles HLG, such as Vits, or record with HDR Video turned off on the iPhone.
+
+### Can Android play iPhone Dolby Vision videos?
+
+Some phones have a Dolby Vision decoder and some don't. Vits plays iPhone Dolby Vision clips either way, using the ordinary HEVC video inside the file when there's no Dolby decoder.
+
+### Why does iPhone 4K 60 fps video lag while editing?
+
+It's a lot of picture to decode, above all in 10-bit. Vits makes a lighter copy for the preview, so playback stays smooth, and exports from the original.
+
+### How do I send an iPhone video to Android without losing quality?
+
+Use Google Drive, a USB cable, or send it as a Document in WhatsApp. Sending it as a normal chat video compresses it.
+
+### Will the exported video still be HDR?
+
+No. Vits exports a normal (SDR) video, with the HDR brought down to fit. That's what most apps and screens show, so it looks the same wherever you post it.
+
+## Film on anything, edit on your phone
+
+It shouldn't matter whose phone was in the right place at the right moment. If you have an iPhone clip that gives you trouble, open it in Vits, and tell me how it went at iamvevaar@gmail.com.
+
+[Get Vits on Google Play](https://play.google.com/store/apps/details?id=com.vits.app&referrer=utm_source%3Dvevaar.com%26utm_medium%3Dblog%26utm_campaign%3Dedit-iphone-video-on-android)
