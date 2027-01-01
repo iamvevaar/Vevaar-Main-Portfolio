@@ -4,7 +4,7 @@ description: "Vits, a free video editor for Android, makes smooth slow motion fr
 seoTitle: "Smooth Slow Motion on Android With Optical Flow"
 seoDescription: "Vits makes smooth slow motion from ordinary 30 fps video on your Android phone, building the missing frames with optical flow on the GPU. Free, no watermark."
 date: "2026-12-06"
-updated: "2026-12-28"
+updated: "2027-01-01"
 readingTime: "8 min read"
 tags: ["Vits", "Slow Motion", "Optical Flow", "Android", "Video Editing"]
 ---
@@ -57,6 +57,8 @@ Optical flow at full quality is too heavy to run live while a preview plays, esp
 - **In the export**, it computes the flow again at higher quality, with a finer motion field and more refinement passes. An export can afford to take longer per frame; a preview can't.
 
 An automated check makes sure the two agree: it renders a slowed clip the way the preview does, exports the same clip, and compares them frame by frame.
+
+**4K at 60 fps gets more data.** From version 0.118, a 4K export at 50 or 60 fps aims for 43.5 Mbps in H.264, up from about 34. The extra goes into fine, fast detail such as sparks, spray and fireworks, which is often what you're slowing down. 4K and 60 fps are offered when your phone's encoder supports them.
 
 ## How to use it
 
